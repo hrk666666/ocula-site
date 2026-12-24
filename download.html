@@ -33,9 +33,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/md3e.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/pages.css">
+<script>
+/* 透传沙箱网关 sharecode；GitHub Pages 下无此参数，URL 保持干净 */
+window.__QS = (function () {
+  var m = (location.search || '').match(/sharecode=([^&]+)/);
+  return m ? '?sharecode=' + encodeURIComponent(m[1]) : '';
+})();
+document.write('<link rel="stylesheet" href="assets/css/md3e.css' + window.__QS + '">');
+document.write('<link rel="stylesheet" href="assets/css/site.css' + window.__QS + '">');
+document.write('<link rel="stylesheet" href="assets/css/pages.css' + window.__QS + '">');
+</script>
 </head>
 <body data-page="download">
 
@@ -344,7 +351,20 @@
 <!-- Snackbar -->
 <div id="md-snackbar" class="md-snackbar" role="status" aria-live="polite"></div>
 
-<script src="assets/js/md3e.js" defer></script>
-<script src="assets/js/site.js" defer></script>
+<script>
+(function () {
+  var qs = window.__QS || '';
+  if (qs) {
+    document.querySelectorAll('a[href], img[src], .oc-shot[data-src]').forEach(function (el) {
+      var attr = el.hasAttribute('data-src') ? 'data-src' : (el.tagName === 'IMG' ? 'src' : 'href');
+      var v = el.getAttribute(attr) || '';
+      if (!v || /^(https?:|#|javascript:|mailto:)/.test(v)) return;
+      if (v.indexOf('?') === -1) el.setAttribute(attr, v + qs);
+    });
+  }
+  document.write('<script src="assets/js/md3e.js' + qs + '" defer><\/script>');
+  document.write('<script src="assets/js/site.js' + qs + '" defer><\/script>');
+})();
+</script>
 </body>
 </html>
