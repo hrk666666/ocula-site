@@ -331,6 +331,11 @@
 #oc-gate-modal p { margin: 0 0 22px; font-size: 0.9rem; line-height: 1.7; color: var(--md-on-surface-variant); }
 #oc-gate-modal .md-btn { width: 100%; }
 #oc-gate-modal .md-btn + .md-btn { margin-top: 10px; }
+.is-dl-target {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+  transition: outline-color 240ms var(--md-spring-effects, ease);
+}
 .oc-gate-code {
   margin: 0 0 18px;
   padding: 14px 16px;

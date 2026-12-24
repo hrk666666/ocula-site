@@ -3,9 +3,8 @@
 
   /* ---------------------------------------------------------------------
      0. Quark download gate — 仅点击下载时提示
-     复制内容为所点安装包的夸克网盘分享口令：含目标资源名定位与对应分享链接，
-     粘贴到夸克网盘或夸克浏览器即由客户端识别并自动跳转到该文件，
-     不再复制官网网址。
+     复制内容为「当前按钮的定位地址」：官网 download.html#dl-<id>，
+     不含任何网盘链接；用夸克打开该地址后，页面自动触发对应按钮直达网盘。
      --------------------------------------------------------------------- */
   var ua = navigator.userAgent || '';
   var isQuark = /quark|qbrowse/i.test(ua);
@@ -14,17 +13,19 @@
   var gateDesc = document.getElementById('oc-gate-desc');
   var activeCode = '';
 
-  // 标准夸克分享口令：含资源名定位 + 客户端可识别的分享链接
-  function composeCode(name, href) {
-    return '我用夸克网盘给你分享了｢' + (name || '目遇 Ocula 安装包') + '｣，' +
-      '点击链接或复制整段内容，打开「夸克 APP」即可获取。\n链接:' + href;
+  // 定位地址只指向当前按钮，不含目标网盘链接
+  function locatorOf(target) {
+    var id = target.getAttribute('data-dl-id') || '';
+    var path = location.pathname.replace(/[^/]*$/, '') + 'download.html';
+    var sc = (location.search || '').match(/sharecode=([^&]+)/);
+    var qs = sc ? '?sharecode=' + encodeURIComponent(sc[1]) : '';
+    return location.origin + path + qs + '#dl-' + id;
   }
   function openGate(target) {
-    var href = target.getAttribute('data-quark-href') || '';
     var name = target.getAttribute('data-dl-name') || '';
-    activeCode = composeCode(name, href);
+    activeCode = locatorOf(target);
     if (gateCode) gateCode.textContent = activeCode;
-    if (gateDesc) gateDesc.textContent = '复制下方专属口令，粘贴到夸克网盘或夸克浏览器即可自动定位到「' + (name || '对应安装包') + '」。';
+    if (gateDesc) gateDesc.textContent = '复制下方定位地址，用夸克浏览器打开后会自动定位并打开「' + (name || '对应安装包') + '」。';
     if (gateModal) gateModal.classList.add('is-open');
   }
   function closeGate() {
@@ -39,7 +40,7 @@
   if (gateCopy) gateCopy.addEventListener('click', function () {
     if (!activeCode) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(activeCode).then(function () { showToast('口令已复制，粘贴到夸克即可自动跳转'); }, function () { fallbackCopy(activeCode); });
+      navigator.clipboard.writeText(activeCode).then(function () { showToast('定位地址已复制，用夸克打开即可自动打开对应安装包'); }, function () { fallbackCopy(activeCode); });
     } else {
       fallbackCopy(activeCode);
     }
@@ -51,8 +52,8 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); showToast('口令已复制，粘贴到夸克即可自动跳转'); }
-    catch (e) { showToast('请长按上方口令手动复制'); }
+    try { document.execCommand('copy'); showToast('定位地址已复制，用夸克打开即可自动打开对应安装包'); }
+    catch (e) { showToast('请长按上方地址手动复制'); }
     document.body.removeChild(ta);
   }
 
@@ -65,17 +66,44 @@
     el._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2600);
   }
 
-  document.addEventListener('click', function (e) {
-    var target = e.target.closest && e.target.closest('[data-quark-href]');
-    if (!target) return;
-    e.preventDefault();
+  function performDownload(target) {
     var href = target.getAttribute('data-quark-href');
+    if (!href) return;
     if (isQuark) {
       window.open(href, '_blank', 'noopener');
     } else {
       openGate(target);
     }
+  }
+
+  document.addEventListener('click', function (e) {
+    var target = e.target.closest && e.target.closest('[data-quark-href]');
+    if (!target) return;
+    e.preventDefault();
+    performDownload(target);
   });
+
+  // 带 #dl-<id> 的定位地址：加载后立即自动触发对应按钮，直达网盘
+  function autoOpenFromHash() {
+    var m = (location.hash || '').match(/^#dl-([a-z0-9_-]+)$/i);
+    if (!m) return;
+    var target = document.querySelector('[data-dl-id="' + m[1] + '"]');
+    if (!target) return;
+    try { target.scrollIntoView({ block: 'center' }); } catch (e) {}
+    target.classList.add('is-dl-target');
+    if (isQuark) {
+      // 夸克中直接替换当前页到网盘，少一次标签页创建，加载最快
+      var href = target.getAttribute('data-quark-href');
+      if (href) window.location.replace(href);
+    } else {
+      openGate(target);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', autoOpenFromHash);
+  } else {
+    autoOpenFromHash();
+  }
 
   /* ---------------------------------------------------------------------
      1. Page exit transition（不支持 View Transitions 时的回退）
