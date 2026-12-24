@@ -2,25 +2,11 @@
   'use strict';
 
   /* ---------------------------------------------------------------------
-     0. Quark browser gate
+     0. Quark download gate — 仅点击下载时提示，文案为「需要使用夸克浏览器下载」
      --------------------------------------------------------------------- */
   var ua = navigator.userAgent || '';
   var isQuark = /quark|qbrowse/i.test(ua);
-  var gateBanner = document.getElementById('oc-gate-banner');
-  var gateText = document.getElementById('oc-gate-text');
-  var gateTag = document.getElementById('oc-gate-tag');
   var gateModal = document.getElementById('oc-gate-modal');
-
-  if (gateBanner && gateText) {
-    if (isQuark) {
-      gateBanner.classList.add('is-quark');
-      gateText.innerHTML = '<b>已识别夸克浏览器</b> · 下载链接已解锁，点击即可前往夸克网盘。';
-      if (gateTag) gateTag.textContent = 'QUARK OK';
-    } else {
-      gateText.innerHTML = '<b>当前不是夸克浏览器</b> · 下载链接仅在夸克浏览器中开放，请用夸克打开本页后再下载。';
-      if (gateTag) gateTag.textContent = 'LOCKED';
-    }
-  }
 
   function openGate() {
     if (gateModal) gateModal.classList.add('is-open');
@@ -37,7 +23,7 @@
   if (gateCopy) gateCopy.addEventListener('click', function () {
     var url = window.location.href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { showToast('网址已复制'); }, function () { showToast('请手动复制网址栏'); });
+      navigator.clipboard.writeText(url).then(function () { showToast('网址已复制，请用夸克浏览器打开'); }, function () { showToast('请手动复制网址栏'); });
     } else {
       showToast('请手动复制网址栏');
     }
@@ -47,34 +33,50 @@
     var el = document.getElementById('md-snackbar');
     if (!el) return;
     el.textContent = msg;
-    el.classList.add('is-open');
+    el.classList.add('is-visible');
     clearTimeout(el._t);
-    el._t = setTimeout(function () { el.classList.remove('is-open'); }, 2400);
+    el._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2400);
   }
 
-  var dlBtns = document.querySelectorAll('[data-quark-href]');
-  dlBtns.forEach(function (btn) {
-    var href = btn.getAttribute('data-quark-href');
+  document.addEventListener('click', function (e) {
+    var target = e.target.closest && e.target.closest('[data-quark-href]');
+    if (!target) return;
+    e.preventDefault();
+    var href = target.getAttribute('data-quark-href');
     if (isQuark) {
-      btn.setAttribute('data-href', href);
-      btn.addEventListener('click', function () {
-        window.open(href, '_blank', 'noopener');
-      });
+      window.open(href, '_blank', 'noopener');
     } else {
-      btn.classList.add('is-locked');
-      btn.addEventListener('click', openGate);
+      openGate();
     }
   });
 
   /* ---------------------------------------------------------------------
-     1. Feature accordion (index)
+     1. Page exit transition（不支持 View Transitions 时的回退）
+     --------------------------------------------------------------------- */
+  var supportsVT = typeof document.startViewTransition === 'function';
+  var stage = document.querySelector('.md-stage-inner');
+  if (!supportsVT && stage) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || /^(https?:|#|mailto:|javascript:)/.test(href) || a.target === '_blank') return;
+      if (href.split('#')[0] === location.pathname.split('/').pop()) return;
+      e.preventDefault();
+      stage.classList.add('is-leaving');
+      setTimeout(function () { window.location.href = href; }, 150);
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     2. Feature accordion (index)
      --------------------------------------------------------------------- */
   var features = Array.prototype.slice.call(document.querySelectorAll('.site-feature'));
   function toggleFeature(row, force) {
     var open = typeof force === 'boolean' ? force : row.getAttribute('aria-expanded') !== 'true';
     features.forEach(function (other) {
-      var isTarget = other === row;
-      var active = isTarget && open;
+      var active = other === row && open;
       other.setAttribute('aria-expanded', active ? 'true' : 'false');
       other.classList.toggle('is-open', active);
       var panel = document.getElementById(other.getAttribute('aria-controls'));
@@ -92,7 +94,7 @@
   });
 
   /* ---------------------------------------------------------------------
-     2. Reveal on scroll + hero parallax
+     3. Reveal on scroll + hero parallax
      --------------------------------------------------------------------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.oc-reveal'));
   if ('IntersectionObserver' in window) {
@@ -100,36 +102,35 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -16px 0px' });
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  var hero = document.querySelector('.oc-hero');
-  var phoneCard = document.querySelector('.oc-phone-card');
-  var bandCard = document.querySelector('.oc-band-card');
-  if (hero && phoneCard && bandCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var hero = document.querySelector('.site-hero');
+  var phoneCard = document.querySelector('.oc-device--phone');
+  var capsuleCard = document.querySelector('.oc-device--capsule');
+  if (hero && phoneCard && capsuleCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     hero.addEventListener('pointermove', function (e) {
       var r = hero.getBoundingClientRect();
       var nx = (e.clientX - r.left) / r.width - 0.5;
       var ny = (e.clientY - r.top) / r.height - 0.5;
-      phoneCard.style.transform = 'translate3d(' + (nx * -14) + 'px,' + (ny * -10) + 'px,0) rotate(-5deg)';
-      bandCard.style.transform = 'translate3d(' + (nx * 16) + 'px,' + (ny * 12) + 'px,0) rotate(6deg)';
+      phoneCard.style.transform = 'translate3d(' + (nx * -10) + 'px,' + (ny * -8) + 'px,0) rotate(-5deg)';
+      capsuleCard.style.transform = 'translate3d(' + (nx * 12) + 'px,' + (ny * 10) + 'px,0) rotate(6deg)';
     });
     hero.addEventListener('pointerleave', function () {
       phoneCard.style.transform = '';
-      bandCard.style.transform = '';
+      capsuleCard.style.transform = '';
     });
   }
 
   /* ---------------------------------------------------------------------
-     3. Command palette (⌘K) — cross-page navigation
+     4. Command palette (⌘K) — 跨页跳转
      --------------------------------------------------------------------- */
   var commands = [
     { label: '概览 · 首页', hint: 'index.html', url: 'index.html', icon: 'i-home' },
-    { label: '手环端 · 真实画面与机型', hint: 'wrist.html', url: 'wrist.html', icon: 'i-watch' },
-    { label: '手机端 · 界面实景', hint: 'phone.html', url: 'phone.html', icon: 'i-image' },
+    { label: '界面实景 · 手环与手机', hint: 'gallery.html', url: 'gallery.html', icon: 'i-image' },
     { label: '下载 · 手机端与六机型', hint: 'download.html', url: 'download.html', icon: 'i-download' },
     { label: '关于 · 常见问题', hint: 'about.html', url: 'about.html', icon: 'i-help' },
     { label: 'GitHub 仓库', hint: 'github.com', url: 'https://github.com/hrk666666/ocula-band', icon: 'i-github', ext: true },
@@ -189,14 +190,17 @@
   }
 
   /* ---------------------------------------------------------------------
-     4. Screenshot lightbox
+     5. Screenshot lightbox（保留真实屏形）
      --------------------------------------------------------------------- */
   var lightbox = document.getElementById('md-lightbox');
   var lightboxImg = document.getElementById('md-lightbox-img');
+  var shapeRadius = { capsule: '999px', square: '40px', round: '50%', phone: '26px' };
   function openShot(fig) {
     if (!lightbox || !lightboxImg) return;
     lightboxImg.src = fig.getAttribute('data-src');
     lightboxImg.alt = fig.querySelector('img') ? (fig.querySelector('img').alt || '') : '';
+    var shape = fig.getAttribute('data-shape') || '';
+    lightboxImg.style.borderRadius = shapeRadius[shape] || '24px';
     lightbox.classList.add('is-open');
   }
   document.querySelectorAll('.oc-shot').forEach(function (fig) {
@@ -207,7 +211,31 @@
   });
 
   /* ---------------------------------------------------------------------
-     5. Custom seed color + theme-color sync
+     6. Shape filter (gallery / download)
+     --------------------------------------------------------------------- */
+  document.querySelectorAll('[data-filter-group]').forEach(function (bar) {
+    var group = bar.getAttribute('data-filter-group');
+    var scope = document.querySelector('[data-filter-scope="' + group + '"]');
+    if (!scope) return;
+    bar.querySelectorAll('[data-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        bar.querySelectorAll('[data-filter]').forEach(function (b) {
+          b.classList.toggle('is-selected', b === btn);
+        });
+        scope.querySelectorAll('[data-shape]').forEach(function (el) {
+          el.classList.toggle('is-hidden', f !== 'all' && el.getAttribute('data-shape') !== f);
+        });
+        scope.querySelectorAll('.oc-group').forEach(function (g) {
+          var visible = g.querySelectorAll('[data-shape]:not(.is-hidden)').length;
+          g.style.display = visible ? '' : 'none';
+        });
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------------------
+     7. Custom seed color + theme-color sync
      --------------------------------------------------------------------- */
   var seedPicker = document.getElementById('seedPicker');
   var seedHex = document.getElementById('seedHex');
@@ -231,17 +259,16 @@
     if (persist) { try { localStorage.setItem('md3e_custom_seed', hex); } catch (e) {} }
     syncThemeColor();
   }
-  if (seedPicker) {
-    seedPicker.addEventListener('input', function () { applySeed(seedPicker.value, true); });
-  }
-  if (customBtn) {
-    customBtn.addEventListener('click', function () {
-      if (seedPicker) applySeed(seedPicker.value, true);
-    });
-  }
+  if (seedPicker) seedPicker.addEventListener('input', function () { applySeed(seedPicker.value, true); });
+  if (customBtn) customBtn.addEventListener('click', function () {
+    if (seedPicker) applySeed(seedPicker.value, true);
+  });
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('[data-set-palette]')) setTimeout(syncThemeColor, 40);
     if (e.target.closest && e.target.closest('[data-set-theme]')) setTimeout(syncThemeColor, 40);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeGate();
   });
   syncThemeColor();
 })();

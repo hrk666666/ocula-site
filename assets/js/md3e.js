@@ -140,7 +140,7 @@
      ------------------------------------------------------------------------ */
   document.addEventListener('pointerdown', (e) => {
     if (html.getAttribute('data-ripple') === '0') return;
-    const target = e.target.closest('.md-btn, .md-connected-btn, .md-chip, .md-rail-fab, .md-toolbar-btn, .md-split-main, .md-split-end');
+    const target = e.target.closest('.md-btn, .md-connected-btn, .md-chip, .md-rail-fab, .md-toolbar-btn, .md-split-main, .md-split-end, .md-post-row, .md-rail-item');
     if (!target) return;
 
     const rect = target.getBoundingClientRect();
