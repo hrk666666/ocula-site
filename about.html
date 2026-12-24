@@ -247,8 +247,9 @@ document.write('<link rel="stylesheet" href="assets/css/pages.css' + window.__QS
   <div class="md-dialog">
     <div class="oc-gate-ico"><svg class="md-icon" width="30" height="30"><use href="#i-download"/></svg></div>
     <h3>需要使用夸克浏览器下载</h3>
-    <p>安装包由夸克网盘提供。请复制本页网址，在夸克浏览器中打开后点击下载，即可获取手机端与手环端安装包。</p>
-    <button type="button" class="md-btn md-btn--filled" id="oc-gate-copy">复制本页网址</button>
+    <p id="oc-gate-desc">复制下方口令，粘贴到夸克网盘或夸克浏览器即可自动跳转到对应安装包。</p>
+    <div id="oc-gate-code" class="oc-gate-code" aria-live="polite"></div>
+    <button type="button" class="md-btn md-btn--filled" id="oc-gate-copy">复制下载口令</button>
     <button type="button" class="md-btn md-btn--tonal" id="oc-gate-close">知道了</button>
   </div>
 </div>

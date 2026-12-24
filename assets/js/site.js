@@ -2,13 +2,29 @@
   'use strict';
 
   /* ---------------------------------------------------------------------
-     0. Quark download gate — 仅点击下载时提示，文案为「需要使用夸克浏览器下载」
+     0. Quark download gate — 仅点击下载时提示
+     复制内容为所点安装包的夸克网盘分享口令：含目标资源名定位与对应分享链接，
+     粘贴到夸克网盘或夸克浏览器即由客户端识别并自动跳转到该文件，
+     不再复制官网网址。
      --------------------------------------------------------------------- */
   var ua = navigator.userAgent || '';
   var isQuark = /quark|qbrowse/i.test(ua);
   var gateModal = document.getElementById('oc-gate-modal');
+  var gateCode = document.getElementById('oc-gate-code');
+  var gateDesc = document.getElementById('oc-gate-desc');
+  var activeCode = '';
 
-  function openGate() {
+  // 标准夸克分享口令：含资源名定位 + 客户端可识别的分享链接
+  function composeCode(name, href) {
+    return '我用夸克网盘给你分享了｢' + (name || '目遇 Ocula 安装包') + '｣，' +
+      '点击链接或复制整段内容，打开「夸克 APP」即可获取。\n链接:' + href;
+  }
+  function openGate(target) {
+    var href = target.getAttribute('data-quark-href') || '';
+    var name = target.getAttribute('data-dl-name') || '';
+    activeCode = composeCode(name, href);
+    if (gateCode) gateCode.textContent = activeCode;
+    if (gateDesc) gateDesc.textContent = '复制下方专属口令，粘贴到夸克网盘或夸克浏览器即可自动定位到「' + (name || '对应安装包') + '」。';
     if (gateModal) gateModal.classList.add('is-open');
   }
   function closeGate() {
@@ -21,13 +37,24 @@
     if (e.target === gateModal) closeGate();
   });
   if (gateCopy) gateCopy.addEventListener('click', function () {
-    var url = window.location.href;
+    if (!activeCode) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { showToast('网址已复制，请用夸克浏览器打开'); }, function () { showToast('请手动复制网址栏'); });
+      navigator.clipboard.writeText(activeCode).then(function () { showToast('口令已复制，粘贴到夸克即可自动跳转'); }, function () { fallbackCopy(activeCode); });
     } else {
-      showToast('请手动复制网址栏');
+      fallbackCopy(activeCode);
     }
   });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('口令已复制，粘贴到夸克即可自动跳转'); }
+    catch (e) { showToast('请长按上方口令手动复制'); }
+    document.body.removeChild(ta);
+  }
 
   function showToast(msg) {
     var el = document.getElementById('md-snackbar');
@@ -35,7 +62,7 @@
     el.textContent = msg;
     el.classList.add('is-visible');
     clearTimeout(el._t);
-    el._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2400);
+    el._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2600);
   }
 
   document.addEventListener('click', function (e) {
@@ -46,7 +73,7 @@
     if (isQuark) {
       window.open(href, '_blank', 'noopener');
     } else {
-      openGate();
+      openGate(target);
     }
   });
 
@@ -203,7 +230,7 @@
     lightboxImg.style.borderRadius = shapeRadius[shape] || '24px';
     lightbox.classList.add('is-open');
   }
-  document.querySelectorAll('.oc-shot').forEach(function (fig) {
+  document.querySelectorAll('.oc-shot, .oc-square-tile').forEach(function (fig) {
     fig.addEventListener('click', function () { openShot(fig); });
     fig.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShot(fig); }
