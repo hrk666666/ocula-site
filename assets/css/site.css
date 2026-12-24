@@ -990,6 +990,33 @@ section[id], article[id] { scroll-margin-top: 18px; }
   .site-credit { margin-top: 14px; }
 }
 
+/* ---------- real wrist screenshots ---------- */
+.site-mini .mini-band .bscr {
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  justify-content: stretch;
+}
+.site-mini .mini-band .bscr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.site-dev .scr { padding: 0; gap: 0; }
+.site-dev.is-round .scr { padding: 0; }
+.site-wui-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.site-dev.is-round .site-wui-shot { object-position: center 62%; }
+.site-wrist-shots { padding: 14px 4px 18px; }
+.site-wrist-shots .site-shot { width: 150px; }
+.site-wrist-shots .site-shot img { aspect-ratio: 212 / 520; }
+
 @media (prefers-reduced-motion: reduce) {
   .site-feature-panel,
   .site-faq,
