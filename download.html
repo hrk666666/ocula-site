@@ -34,9 +34,15 @@ window.__QS = (function () {
   var m = (location.search || '').match(/sharecode=([^&]+)/);
   return m ? '?sharecode=' + encodeURIComponent(m[1]) : '';
 })();
-document.write('<link rel="stylesheet" href="assets/css/md3e.css' + window.__QS + '">');
-document.write('<link rel="stylesheet" href="assets/css/site.css' + window.__QS + '">');
-document.write('<link rel="stylesheet" href="assets/css/pages.css' + window.__QS + '">');
+window.__ASSET = function (p) {
+  var q = ['v=20261225loc'];
+  var m = (location.search || '').match(/sharecode=([^&]+)/);
+  if (m) q.push('sharecode=' + encodeURIComponent(m[1]));
+  return p + '?' + q.join('&');
+};
+document.write('<link rel="stylesheet" href="' + window.__ASSET('assets/css/md3e.css') + '">');
+document.write('<link rel="stylesheet" href="' + window.__ASSET('assets/css/site.css') + '">');
+document.write('<link rel="stylesheet" href="' + window.__ASSET('assets/css/pages.css') + '">');
 </script>
 </head>
 <body data-page="download">
@@ -310,8 +316,8 @@ document.write('<link rel="stylesheet" href="assets/css/pages.css' + window.__QS
       if (v.indexOf('?') === -1) el.setAttribute(attr, v + qs);
     });
   }
-  document.write('<script src="assets/js/md3e.js' + qs + '" defer><\/script>');
-  document.write('<script src="assets/js/site.js' + qs + '" defer><\/script>');
+  document.write('<script src="' + window.__ASSET('assets/js/md3e.js') + '" defer><\/script>');
+  document.write('<script src="' + window.__ASSET('assets/js/site.js') + '" defer><\/script>');
 })();
 </script>
 </body>
