@@ -35,66 +35,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/md3e.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
+<body data-page="index">
 
 <!-- MD3E organic shape clipPath library -->
 <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
   <defs>
-    <clipPath id="md3e-shape-clover" clipPathUnits="objectBoundingBox">
+<clipPath id="md3e-shape-clover" clipPathUnits="objectBoundingBox">
       <path d="M0.5,0 C0.69,0 0.77,0.12 0.82,0.18 C0.88,0.23 1,0.31 1,0.5 C1,0.69 0.88,0.77 0.82,0.82 C0.77,0.88 0.69,1 0.5,1 C0.31,1 0.23,0.88 0.18,0.82 C0.12,0.77 0,0.69 0,0.5 C0,0.31 0.12,0.23 0.18,0.18 C0.23,0.12 0.31,0 0.5,0 Z"/>
     </clipPath>
-    <clipPath id="md3e-shape-cookie9" clipPathUnits="objectBoundingBox">
+<clipPath id="md3e-shape-cookie9" clipPathUnits="objectBoundingBox">
       <path d="M0.50,0.01 C0.58,0.01 0.62,0.09 0.69,0.12 C0.76,0.15 0.85,0.12 0.89,0.18 C0.94,0.24 0.90,0.33 0.93,0.40 C0.96,0.46 1.00,0.50 0.99,0.57 C0.98,0.65 0.91,0.68 0.88,0.75 C0.85,0.82 0.87,0.90 0.81,0.94 C0.75,0.98 0.66,0.92 0.59,0.95 C0.52,0.98 0.48,1.00 0.41,0.99 C0.33,0.98 0.31,0.90 0.24,0.87 C0.17,0.84 0.09,0.86 0.05,0.80 C0.01,0.74 0.07,0.65 0.04,0.58 C0.01,0.51 0.00,0.46 0.01,0.39 C0.03,0.31 0.11,0.29 0.14,0.22 C0.17,0.15 0.15,0.07 0.21,0.04 C0.28,0.00 0.36,0.07 0.43,0.04 C0.46,0.02 0.48,0.01 0.50,0.01 Z"/>
     </clipPath>
-    <clipPath id="md3e-shape-sunny" clipPathUnits="objectBoundingBox">
+<clipPath id="md3e-shape-sunny" clipPathUnits="objectBoundingBox">
       <path d="M0.50,0.00 C0.57,0.00 0.60,0.11 0.66,0.13 C0.72,0.15 0.81,0.08 0.86,0.14 C0.92,0.19 0.85,0.28 0.87,0.34 C0.89,0.40 1.00,0.43 1.00,0.50 C1.00,0.57 0.89,0.60 0.87,0.66 C0.85,0.72 0.92,0.81 0.86,0.86 C0.81,0.92 0.72,0.85 0.66,0.87 C0.60,0.89 0.57,1.00 0.50,1.00 C0.43,1.00 0.40,0.89 0.34,0.87 C0.28,0.85 0.19,0.92 0.14,0.86 C0.08,0.81 0.15,0.72 0.13,0.66 C0.11,0.60 0.00,0.57 0.00,0.50 C0.00,0.43 0.11,0.40 0.13,0.34 C0.15,0.28 0.08,0.19 0.14,0.14 C0.19,0.08 0.28,0.15 0.34,0.13 C0.40,0.11 0.43,0.00 0.50,0.00 Z"/>
     </clipPath>
-    <clipPath id="md3e-shape-arch" clipPathUnits="objectBoundingBox">
+<clipPath id="md3e-shape-arch" clipPathUnits="objectBoundingBox">
       <path d="M0.02,0.50 C0.02,0.22 0.23,0.02 0.50,0.02 C0.77,0.02 0.98,0.22 0.98,0.50 L0.98,0.86 C0.98,0.94 0.92,0.98 0.84,0.98 L0.16,0.98 C0.08,0.98 0.02,0.94 0.02,0.86 Z"/>
     </clipPath>
-    <clipPath id="md3e-shape-gem" clipPathUnits="objectBoundingBox">
+<clipPath id="md3e-shape-gem" clipPathUnits="objectBoundingBox">
       <path d="M0.50,0.02 C0.62,0.02 0.98,0.38 0.98,0.50 C0.98,0.62 0.62,0.98 0.50,0.98 C0.38,0.98 0.02,0.62 0.02,0.50 C0.02,0.38 0.38,0.02 0.50,0.02 Z"/>
     </clipPath>
-    <clipPath id="md3e-shape-flower" clipPathUnits="objectBoundingBox">
+<clipPath id="md3e-shape-flower" clipPathUnits="objectBoundingBox">
       <path d="M0.50,0.02 C0.61,0.02 0.64,0.13 0.72,0.15 C0.80,0.17 0.90,0.12 0.95,0.22 C0.99,0.32 0.91,0.40 0.94,0.50 C0.91,0.60 0.99,0.68 0.95,0.78 C0.90,0.88 0.80,0.83 0.72,0.85 C0.64,0.87 0.61,0.98 0.50,0.98 C0.39,0.98 0.36,0.87 0.28,0.85 C0.20,0.83 0.10,0.88 0.05,0.78 C0.01,0.68 0.09,0.60 0.06,0.50 C0.09,0.40 0.01,0.32 0.05,0.22 C0.10,0.12 0.20,0.17 0.28,0.15 C0.36,0.13 0.39,0.02 0.50,0.02 Z"/>
     </clipPath>
   </defs>
 </svg>
-
-<!-- Icon sprite (Material Symbols Rounded aesthetic) -->
 <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a1.5 1.5 0 0 1-1.5-1.5c0-.8.7-1.5 1.5-1.5h3a5 5 0 0 0 5-5 5 5 0 0 0-9-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/></symbol>
-  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.8 4.6 4.9 8.7 9.5 9.5-4.6.8-8.7 4.9-9.5 9.5-.8-4.6-4.9-8.7-9.5-9.5 4.6-.8 8.7-4.9 9.5-9.5Z" fill="currentColor"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4.5V15a2 2 0 0 0-4 0v5.5H5.5A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-article" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-watch" viewBox="0 0 24 24"><rect x="7" y="6.5" width="10" height="11" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 6.5V4.2A1.2 1.2 0 0 1 10.2 3h3.6A1.2 1.2 0 0 1 15 4.2v2.3M9 17.5v2.3A1.2 1.2 0 0 0 10.2 21h3.6a1.2 1.2 0 0 0 1.2-1.2v-2.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="m4.8 17.2 4.4-4.2a1.5 1.5 0 0 1 2 0l5.3 5.2M14.6 14.8l1.2-1.1a1.5 1.5 0 0 1 2 0l1.9 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.8 2.3c-.8.5-1.3 1-1.3 2M12 16.9h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.4v2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.5 4.7L12 12.4 3.5 7.7 12 3ZM3.5 12 12 16.7 20.5 12M3.5 16.3 12 21l8.5-4.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.6-6 4 12 2.4-6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.4 18.5a4.2 4.2 0 0 1-.5-8.37 5.6 5.6 0 0 1 10.8 1.2 3.9 3.9 0 0 1-.7 7.17H7.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.1c0 4.4 2.9 7.6 7 8.9 4.1-1.3 7-4.5 7-8.9V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="m9.2 11.8 2 2 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="3.2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10.8 18.4h2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-capsule" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-  <symbol id="i-square" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3.4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-  <symbol id="i-round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 12h2M11 12h9M4 17h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8.5" cy="12" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.5" cy="17" r="2" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3l2.2 2.2M19.5 12a7.5 7.5 0 0 1-12.8 5.3l-2.2-2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M19.5 4.5V9h-4.5M4.5 19.5V15H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a1.5 1.5 0 0 1-1.5-1.5c0-.8.7-1.5 1.5-1.5h3a5 5 0 0 0 5-5 5 5 0 0 0-9-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.8 4.6 4.9 8.7 9.5 9.5-4.6.8-8.7 4.9-9.5 9.5-.8-4.6-4.9-8.7-9.5-9.5 4.6-.8 8.7-4.9 9.5-9.5Z" fill="currentColor"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4.5V15a2 2 0 0 0-4 0v5.5H5.5A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-article" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-watch" viewBox="0 0 24 24"><rect x="7" y="6.5" width="10" height="11" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 6.5V4.2A1.2 1.2 0 0 1 10.2 3h3.6A1.2 1.2 0 0 1 15 4.2v2.3M9 17.5v2.3A1.2 1.2 0 0 0 10.2 21h3.6a1.2 1.2 0 0 0 1.2-1.2v-2.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2M5 19.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="m4.8 17.2 4.4-4.2a1.5 1.5 0 0 1 2 0l5.3 5.2M14.6 14.8l1.2-1.1a1.5 1.5 0 0 1 2 0l1.9 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.8 2.3c-.8.5-1.3 1-1.3 2M12 16.9h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.4v2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.5 4.7L12 12.4 3.5 7.7 12 3ZM3.5 12 12 16.7 20.5 12M3.5 16.3 12 21l8.5-4.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.6-6 4 12 2.4-6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.4 18.5a4.2 4.2 0 0 1-.5-8.37 5.6 5.6 0 0 1 10.8 1.2 3.9 3.9 0 0 1-.7 7.17H7.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.1c0 4.4 2.9 7.6 7 8.9 4.1-1.3 7-4.5 7-8.9V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="m9.2 11.8 2 2 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="3.2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10.8 18.4h2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-capsule" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="i-square" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3.4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="i-round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 12h2M11 12h9M4 17h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8.5" cy="12" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.5" cy="17" r="2" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3l2.2 2.2M19.5 12a7.5 7.5 0 0 1-12.8 5.3l-2.2-2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M19.5 4.5V9h-4.5M4.5 19.5V15H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 </svg>
 
 <!-- Wavy reading progress -->
@@ -109,32 +108,32 @@
 <div class="md-app-shell">
   <!-- Desktop navigation rail -->
   <aside class="md-nav-rail" aria-label="主导航">
-    <a class="md-rail-brand" href="#top" title="目遇 Ocula">
+    <a class="md-rail-brand" href="index.html" title="目遇 Ocula">
       <img src="assets/logo.png" alt="目遇图标">
     </a>
     <button type="button" class="md-rail-fab" data-open-search title="快速跳转 (⌘K)" aria-label="快速跳转">
       <svg class="md-icon" width="20" height="20"><use href="#i-search"/></svg>
     </button>
     <nav class="md-rail-nav">
-      <a class="md-rail-item is-active" data-rail="top" href="#top">
+      <a class="md-rail-item is-active" data-rail="index" href="index.html">
         <span class="md-rail-pill"><svg class="md-icon" width="20" height="20"><use href="#i-home"/></svg></span>
         <span>概览</span>
       </a>
-      <a class="md-rail-item" data-rail="features" href="#features">
-        <span class="md-rail-pill"><svg class="md-icon" width="20" height="20"><use href="#i-spark"/></svg></span>
-        <span>特性</span>
-      </a>
-      <a class="md-rail-item" data-rail="wrist" href="#wrist">
+      <a class="md-rail-item" data-rail="wrist" href="wrist.html">
         <span class="md-rail-pill"><svg class="md-icon" width="20" height="20"><use href="#i-watch"/></svg></span>
         <span>手环端</span>
       </a>
-      <a class="md-rail-item" data-rail="gallery" href="#gallery">
+      <a class="md-rail-item" data-rail="phone" href="phone.html">
         <span class="md-rail-pill"><svg class="md-icon" width="20" height="20"><use href="#i-image"/></svg></span>
-        <span>界面</span>
+        <span>手机端</span>
       </a>
-      <a class="md-rail-item" data-rail="devices" href="#devices">
+      <a class="md-rail-item" data-rail="download" href="download.html">
         <span class="md-rail-pill"><svg class="md-icon" width="20" height="20"><use href="#i-download"/></svg></span>
         <span>下载</span>
+      </a>
+      <a class="md-rail-item" data-rail="about" href="about.html">
+        <span class="md-rail-pill"><svg class="md-icon" width="20" height="20"><use href="#i-help"/></svg></span>
+        <span>关于</span>
       </a>
       <a class="md-rail-item" href="https://github.com/hrk666666/ocula-band" target="_blank" rel="noopener">
         <span class="md-rail-pill"><svg class="md-icon" width="20" height="20"><use href="#i-github"/></svg></span>
@@ -158,7 +157,7 @@
 
       <!-- Mobile bar -->
       <div class="md-mobile-bar">
-        <a class="md-mobile-brand" href="#top">
+        <a class="md-mobile-brand" href="index.html">
           <span class="site-mobile-logo"><img src="assets/logo.png" alt=""></span>
           <span>目遇 Ocula</span>
         </a>
@@ -176,601 +175,183 @@
         </div>
       </div>
 
-      <main id="top">
-        <!-- Compact masthead -->
-        <header class="md-masthead">
+      <main class="oc-main">
+
+<header class="md-masthead" style="margin-bottom:16px;">
+  <div>
+    <h1 class="md-masthead-title">目遇 Ocula</h1>
+    <p class="md-masthead-desc">目遇之而成色 · 面向小米手环与 Redmi Watch 的 Galgame 引擎</p>
+  </div>
+  <div class="md-masthead-tools">
+    <button type="button" class="md-search-pill" data-open-search>
+      <svg class="md-icon" width="18" height="18"><use href="#i-search"/></svg>
+      <span>快速跳转…</span>
+      <span class="md-kbd">⌘K</span>
+    </button>
+    <span class="md-stat-pill">26.12.22 · 6 机型</span>
+  </div>
+</header>
+
+<article class="oc-hero oc-reveal">
+  <div class="oc-orb a"></div><div class="oc-orb b"></div><div class="oc-orb c"></div>
+  <div class="oc-hero-grid">
+    <div class="oc-hero-copy">
+      <span class="oc-kicker"><span class="oc-kicker-dot"></span>VELA · 腕上文字冒险引擎</span>
+      <h1 class="oc-hero-title">
+        <span class="line">把手环，变成</span>
+        <span class="line accent">一台随身 Galgame 掌机</span>
+      </h1>
+      <p class="oc-hero-sub">手机端负责导入、解密与分片传输，手环端只保留引擎与按机型独立编写的页面。两枚屏幕，同一条故事线，离线也能读。</p>
+      <div class="oc-hero-actions">
+        <button type="button" class="oc-btn oc-btn--primary" data-quark-href="https://pan.quark.cn/s/41f3c5f37d35">
+          <svg class="md-icon" width="18" height="18"><use href="#i-download"/></svg><span>获取安装包</span>
+        </button>
+        <a class="oc-btn oc-btn--tonal" href="wrist.html"><span>看手环端</span><svg class="md-icon" width="18" height="18"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="oc-hero-stats">
+        <div class="oc-stat"><b>6</b><span>独立机型页面</span></div>
+        <div class="oc-stat"><b>8 KB</b><span>分片断点续传</span></div>
+        <div class="oc-stat"><b>0.37–0.58 MB</b><span>单包体积</span></div>
+        <div class="oc-stat"><b>100%</b><span>本地离线阅读</span></div>
+      </div>
+    </div>
+    <div class="oc-hero-stage" aria-hidden="true">
+      <div class="oc-stage-badge top"><svg class="md-icon" width="15" height="15"><use href="#i-phone"/></svg>手机端 · 分片传输</div>
+      <div class="oc-phone-card"><img src="assets/shots/settings.png" alt=""></div>
+      <div class="oc-band-card"><img src="assets/shots/band-read.png" alt=""></div>
+      <div class="oc-stage-badge bottom"><svg class="md-icon" width="15" height="15"><use href="#i-watch"/></svg>手环端 · 真实画面</div>
+    </div>
+  </div>
+</article>
+
+<section class="oc-section oc-reveal">
+  <div class="oc-section-head">
+    <div><span class="oc-kicker-text">Explore</span><h2 class="oc-h2">两枚屏幕，各有各的玩法</h2></div>
+    <p>按端分开浏览：手环端看真实运行画面与机型适配，手机端看传输与管理界面，下载页按设备取包。</p>
+  </div>
+  <div class="oc-entries">
+    <a class="oc-entry" href="wrist.html">
+      <span class="oc-entry-ico"><svg class="md-icon" width="26" height="26"><use href="#i-watch"/></svg></span>
+      <h3>手环端</h3>
+      <p>六套逐一编写的页面、真实运行截图、背景等比适配与拖动平移。</p>
+      <span class="oc-entry-go">进入 <svg class="md-icon" width="16" height="16"><use href="#i-arrow-right"/></svg></span>
+    </a>
+    <a class="oc-entry" href="phone.html">
+      <span class="oc-entry-ico"><svg class="md-icon" width="26" height="26"><use href="#i-image"/></svg></span>
+      <h3>手机端</h3>
+      <p>设置、网络、公告、传输、缓存与游戏库，Material 3 Expressive 界面实景。</p>
+      <span class="oc-entry-go">进入 <svg class="md-icon" width="16" height="16"><use href="#i-arrow-right"/></svg></span>
+    </a>
+    <a class="oc-entry" href="download.html">
+      <span class="oc-entry-ico"><svg class="md-icon" width="26" height="26"><use href="#i-download"/></svg></span>
+      <h3>下载</h3>
+      <p>手机端 APK 与六份手环 rpk，夸克网盘永久分发，无需提取码。</p>
+      <span class="oc-entry-go">进入 <svg class="md-icon" width="16" height="16"><use href="#i-arrow-right"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<section class="oc-section oc-reveal">
+  <div class="oc-section-head">
+    <div><span class="oc-kicker-text">01 · Features</span><h2 class="oc-h2">为一块手表屏幕，重写阅读引擎</h2></div>
+    <p>不是把手机界面缩小，也不是网页套壳。从内容包到腕上排版，每一层都按 Vela 设备的约束重做。</p>
+  </div>
+  <div class="md-grouped-feed">
+<article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-1">
+          <span class="md-shape-stamp shape-clover tone-primary"><svg class="md-icon" width="26" height="26"><use href="#i-lock"/></svg></span>
           <div>
-            <h1 class="md-masthead-title">目遇 Ocula</h1>
-            <p class="md-masthead-desc">目遇之而成色 · 面向小米手环与 Redmi Watch 的 Galgame 引擎</p>
-            <div class="md-wavy-divider md-wavy-divider--accent" aria-hidden="true">
-              <svg viewBox="0 0 240 12" preserveAspectRatio="none"><path d="M0,6 Q10,1 20,6 T40,6 T60,6 T80,6 T100,6 T120,6 T140,6 T160,6 T180,6 T200,6 T220,6 T240,6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-            </div>
+            <div class="md-row-meta"><span class="md-tonal-badge">01 / 06</span></div>
+            <h3 class="md-row-title">加密内容包，落盘即校验</h3>
+            <p class="md-row-excerpt">导入 .vpkg 时由本地 Rust 核解密，校验清单与签名后才写入应用私有目录；全程不联网、不上传。</p>
           </div>
-          <div class="md-masthead-tools">
-            <button type="button" class="md-search-pill" data-open-search>
-              <svg class="md-icon" width="18" height="18"><use href="#i-search"/></svg>
-              <span>快速跳转…</span>
-              <span class="md-kbd">⌘K</span>
-            </button>
-            <span class="md-stat-pill">26.12.22 · 6 机型</span>
+          <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
+        </article>
+        <div class="site-feature-panel" id="fp-1" aria-hidden="true"><div class="inner"><div class="pad">
+          <p>导入 .vpkg 时由本地 Rust 核解密，校验清单与签名后才写入应用私有目录；全程不联网、不上传。</p>
+          <span class="md-chip md-chip--tonal">SHA-256</span><span class="md-chip md-chip--tonal">local only</span><span class="md-chip md-chip--tonal">no upload</span>
+        </div></div></div>
+<article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-2">
+          <span class="md-shape-stamp shape-sunny tone-tertiary"><svg class="md-icon" width="26" height="26"><use href="#i-activity"/></svg></span>
+          <div>
+            <div class="md-row-meta"><span class="md-tonal-badge">02 / 06</span></div>
+            <h3 class="md-row-title">8 KB 分片，断点续传</h3>
+            <p class="md-row-excerpt">资源按 8 KB 切片逐包下发，握手成功后自动续传；两端各自记录进度，断开也不必从头再来。</p>
           </div>
-        </header>
+          <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
+        </article>
+        <div class="site-feature-panel" id="fp-2" aria-hidden="true"><div class="inner"><div class="pad">
+          <p>资源按 8 KB 切片逐包下发，握手成功后自动续传；两端各自记录进度，断开也不必从头再来。</p>
+          <span class="md-chip md-chip--tonal">8 KB / chunk</span><span class="md-chip md-chip--tonal">resume</span>
+        </div></div></div>
+<article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-3">
+          <span class="md-shape-stamp shape-gem tone-secondary"><svg class="md-icon" width="26" height="26"><use href="#i-layers"/></svg></span>
+          <div>
+            <div class="md-row-meta"><span class="md-tonal-badge">03 / 06</span></div>
+            <h3 class="md-row-title">六机型，逐一编写页面</h3>
+            <p class="md-row-excerpt">胶囊屏、方屏与圆屏各自独立实现布局与坐标，不走等比缩放，保证每种屏幕比例下文字与立绘都可读。</p>
+          </div>
+          <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
+        </article>
+        <div class="site-feature-panel" id="fp-3" aria-hidden="true"><div class="inner"><div class="pad">
+          <p>胶囊屏、方屏与圆屏各自独立实现布局与坐标，不走等比缩放，保证每种屏幕比例下文字与立绘都可读。</p>
+          <span class="md-chip md-chip--tonal">Vela</span><span class="md-chip md-chip--tonal">per-device</span>
+        </div></div></div>
+<article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-4">
+          <span class="md-shape-stamp shape-cookie9 tone-primary"><svg class="md-icon" width="26" height="26"><use href="#i-shield"/></svg></span>
+          <div>
+            <div class="md-row-meta"><span class="md-tonal-badge">04 / 06</span></div>
+            <h3 class="md-row-title">无账号、无上报、无广告</h3>
+            <p class="md-row-excerpt">设置、缓存与阅读记录保存在本机；网络请求只用于拉取分发清单、公告与更新信息。</p>
+          </div>
+          <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
+        </article>
+        <div class="site-feature-panel" id="fp-4" aria-hidden="true"><div class="inner"><div class="pad">
+          <p>设置、缓存与阅读记录保存在本机；网络请求只用于拉取分发清单、公告与更新信息。</p>
+          <span class="md-chip md-chip--tonal">offline ready</span><span class="md-chip md-chip--tonal">privacy</span>
+        </div></div></div>
+<article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-5">
+          <span class="md-shape-stamp shape-flower tone-tertiary"><svg class="md-icon" width="26" height="26"><use href="#i-cloud"/></svg></span>
+          <div>
+            <div class="md-row-meta"><span class="md-tonal-badge">05 / 06</span></div>
+            <h3 class="md-row-title">双端握手，实时进度</h3>
+            <p class="md-row-excerpt">手环端停留在同步页响应握手，手机端检测到 Wear 服务后拉起该页，连接状态在传输页直接可读。</p>
+          </div>
+          <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
+        </article>
+        <div class="site-feature-panel" id="fp-5" aria-hidden="true"><div class="inner"><div class="pad">
+          <p>手环端停留在同步页响应握手，手机端检测到 Wear 服务后拉起该页，连接状态在传输页直接可读。</p>
+          <span class="md-chip md-chip--tonal">handshake</span><span class="md-chip md-chip--tonal">live progress</span>
+        </div></div></div>
+<article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-6">
+          <span class="md-shape-stamp shape-arch tone-secondary"><svg class="md-icon" width="26" height="26"><use href="#i-capsule"/></svg></span>
+          <div>
+            <div class="md-row-meta"><span class="md-tonal-badge">06 / 06</span></div>
+            <h3 class="md-row-title">精简内核，按需装作品</h3>
+            <p class="md-row-excerpt">手环端只打包引擎、页面与图标，单个 rpk 约 0.37–0.58 MB；作品内容按需写入设备。</p>
+          </div>
+          <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
+        </article>
+        <div class="site-feature-panel" id="fp-6" aria-hidden="true"><div class="inner"><div class="pad">
+          <p>手环端只打包引擎、页面与图标，单个 rpk 约 0.37–0.58 MB；作品内容按需写入设备。</p>
+          <span class="md-chip md-chip--tonal">0.37–0.58 MB</span><span class="md-chip md-chip--tonal">on demand</span>
+        </div></div></div>
+</div>
+</section>
 
-        <div class="md-blog-grid">
-          <section aria-label="目遇 Ocula 官网内容">
+<div class="oc-footer">
+  <div>© 2026 <strong>目遇 Ocula</strong> · 开发者 hrk_ · GNU GPL v3.0</div>
+  <div class="oc-footer-links">
+    <a href="index.html">概览</a>
+    <a href="wrist.html">手环端</a>
+    <a href="phone.html">手机端</a>
+    <a href="download.html">下载</a>
+    <a href="about.html">关于</a>
+    <a href="https://github.com/hrk666666/ocula-band" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+<p class="oc-credit">界面设计基于开源主题 <a href="https://github.com/youshen2/Material3Expressive--Typecho" target="_blank" rel="noopener">Material 3 Expressive for Typecho</a>（MIT License，作者 爅峫 / 洛汐聚合体 / youshen2）。</p>
 
-            <!-- HERO / LEAD CARD -->
-            <article class="md-lead-post site-hero">
-              <div class="md-shape-stamp shape-cookie9" aria-hidden="true">
-                <span class="md-stamp-day">目</span>
-                <span class="md-stamp-mon">Ocula</span>
-              </div>
-              <div>
-                <div class="md-row-meta">
-                  <span class="md-tonal-badge md-tonal-badge--surface">
-                    <svg class="md-icon" width="14" height="14"><use href="#i-spark"/></svg>
-                    <span>26.12.22 发布</span>
-                  </span>
-                  <span class="md-tonal-badge">GPL-3.0 开源</span>
-                  <span class="site-dim">Android 8.0+ · 3 架构 APK</span>
-                </div>
-                <h2 class="md-lead-title">把手环，变成一台随身 Galgame 掌机</h2>
-                <p class="md-lead-excerpt">手机端负责导入、解密与分片传输，手环端只保留引擎与按机型独立编写的页面。两枚屏幕，同一条故事线。</p>
-                <div class="site-lead-foot">
-                  <div class="md-split-btn">
-                    <a class="md-split-main" href="https://pan.quark.cn/s/41f3c5f37d35" target="_blank" rel="noopener">获取手机端</a>
-                    <a class="md-split-end" href="#devices" aria-label="查看全部下载">
-                      <svg class="md-icon" width="18" height="18"><use href="#i-arrow-right"/></svg>
-                    </a>
-                  </div>
-                  <span class="md-metric">
-                    <svg class="md-icon" width="17" height="17"><use href="#i-watch"/></svg>
-                    <span>6 机型 · 独立页面</span>
-                  </span>
-                  <span class="site-lead-note">夸克网盘分发 · 永久有效</span>
-                </div>
-              </div>
-              <div class="md-lead-thumb" aria-hidden="true">
-                <div class="site-mini">
-                  <div class="mini-phone"><div class="mscr"><img src="assets/shots/settings.png" alt=""></div></div>
-                  <div class="mini-band">
-                    <span class="strap t"></span>
-                    <div class="case"><div class="bscr"><img src="assets/shots/band-read.png" alt=""></div></div>
-                    <span class="strap b"></span>
-                  </div>
-                </div>
-              </div>
-            </article>
 
-            <!-- 01 FEATURES -->
-            <section class="site-section" id="features" aria-label="核心特性">
-              <div class="site-section-head">
-                <div>
-                  <span class="site-kicker">01 · Features</span>
-                  <h2 class="site-h2">为一块手表屏幕，重写阅读引擎</h2>
-                </div>
-                <p>不是把手机界面缩小，也不是网页套壳。从内容包到腕上排版，每一层都按 Vela 设备的约束重做。</p>
-              </div>
-
-              <div class="md-grouped-feed">
-                <article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-1">
-                  <span class="md-shape-stamp shape-clover tone-primary">
-                    <svg class="md-icon" width="26" height="26"><use href="#i-lock"/></svg>
-                  </span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">Rust 核</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">本地解密</span>
-                      <span class="site-dim">01 / 06</span>
-                    </div>
-                    <h3 class="md-row-title">加密内容包，落盘即校验</h3>
-                    <p class="md-row-excerpt">导入 .vpkg 时由本地 Rust 核解密，校验清单与签名后才写入应用私有目录；全程不联网、不上传。</p>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
-                </article>
-                <div class="site-feature-panel" id="fp-1" aria-hidden="true"><div class="inner"><div class="pad">
-                  <p>SHA-256 校验通过、清单签名有效才写入私有目录；导入失败会直接指出原因，不留半成品文件。</p>
-                  <span class="md-chip md-chip--tonal">SHA-256</span>
-                  <span class="md-chip md-chip--tonal">local only</span>
-                  <span class="md-chip md-chip--tertiary">no upload</span>
-                </div></div></div>
-
-                <article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-2">
-                  <span class="md-shape-stamp shape-sunny tone-tertiary">
-                    <svg class="md-icon" width="26" height="26"><use href="#i-activity"/></svg>
-                  </span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">8 KB</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">断点续传</span>
-                      <span class="site-dim">02 / 06</span>
-                    </div>
-                    <h3 class="md-row-title">8 KB 分片，断点续传</h3>
-                    <p class="md-row-excerpt">资源按 8 KB 切片逐包下发，握手成功后自动续传；两端各自记录进度，断开也不必从头再来。</p>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
-                </article>
-                <div class="site-feature-panel" id="fp-2" aria-hidden="true"><div class="inner"><div class="pad">
-                  <p>传输进度实时显示在手机端「传输」页；断开重连后从上次完成的分片继续，不必重传整个内容包。</p>
-                  <span class="md-chip md-chip--tonal">8 KB / chunk</span>
-                  <span class="md-chip md-chip--tonal">resume</span>
-                </div></div></div>
-
-                <article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-3">
-                  <span class="md-shape-stamp shape-gem tone-secondary">
-                    <svg class="md-icon" width="26" height="26"><use href="#i-sync"/></svg>
-                  </span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">Vela 协议</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">5 s 心跳</span>
-                      <span class="site-dim">03 / 06</span>
-                    </div>
-                    <h3 class="md-row-title">双端握手，状态可读</h3>
-                    <p class="md-row-excerpt">对齐 Vela 互联协议：每 5 秒一次心跳，10 秒无应答即判断开；版本号按日期比对，不兼容会明确提示。</p>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
-                </article>
-                <div class="site-feature-panel" id="fp-3" aria-hidden="true"><div class="inner"><div class="pad">
-                  <p>手环端停留在「游戏同步」页响应握手；手机端检测到 Wear 服务后拉起该页，连接状态在传输页直接可读。</p>
-                  <span class="md-chip md-chip--tonal">heartbeat 5 s</span>
-                  <span class="md-chip md-chip--tonal">timeout 10 s</span>
-                  <span class="md-chip md-chip--tertiary">version gate</span>
-                </div></div></div>
-
-                <article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-4">
-                  <span class="md-shape-stamp shape-arch tone-primary">
-                    <svg class="md-icon" width="26" height="26"><use href="#i-layers"/></svg>
-                  </span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">0.37 MB</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">引擎独立</span>
-                      <span class="site-dim">04 / 06</span>
-                    </div>
-                    <h3 class="md-row-title">引擎与内容分离</h3>
-                    <p class="md-row-excerpt">手环端只打包引擎、页面与图标，单个 rpk 约 0.37–0.58 MB；作品内容按需写入设备，装几部由你决定。</p>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
-                </article>
-                <div class="site-feature-panel" id="fp-4" aria-hidden="true"><div class="inner"><div class="pad">
-                  <p>作品内容落在 internal://files/vn/&lt;id&gt;/res/；换新版本 rpk 覆盖安装，不会连带清空已有作品。</p>
-                  <span class="md-chip md-chip--tonal">engine + ui</span>
-                  <span class="md-chip md-chip--tonal">~0.37–0.58 MB</span>
-                </div></div></div>
-
-                <article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-5">
-                  <span class="md-shape-stamp shape-flower tone-tertiary">
-                    <svg class="md-icon" width="26" height="26"><use href="#i-cloud"/></svg>
-                  </span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">镜像池</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">自动测速</span>
-                      <span class="site-dim">05 / 06</span>
-                    </div>
-                    <h3 class="md-row-title">镜像池，自动选最快</h3>
-                    <p class="md-row-excerpt">内置 GitHub 直连、jsDelivr、gh-proxy 等节点，自动测速并回退；也可手动固定节点或强制刷新清单。</p>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
-                </article>
-                <div class="site-feature-panel" id="fp-5" aria-hidden="true"><div class="inner"><div class="pad">
-                  <p>节点延迟在导入前即可见；切换节点后只需重试当前步骤，无需从头配置镜像。</p>
-                  <span class="md-chip md-chip--tonal">GitHub</span>
-                  <span class="md-chip md-chip--tonal">jsDelivr</span>
-                  <span class="md-chip md-chip--tonal">gh-proxy</span>
-                </div></div></div>
-
-                <article class="md-post-row site-feature" tabindex="0" role="button" aria-expanded="false" aria-controls="fp-6">
-                  <span class="md-shape-stamp shape-cookie9 tone-secondary">
-                    <svg class="md-icon" width="26" height="26"><use href="#i-shield"/></svg>
-                  </span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">无账号</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">无遥测</span>
-                      <span class="site-dim">06 / 06</span>
-                    </div>
-                    <h3 class="md-row-title">无账号，无遥测</h3>
-                    <p class="md-row-excerpt">没有登录、统计上报与广告组件；设置、缓存、存档全部留在设备本地，随时可以清空。</p>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-chevron"/></svg></span>
-                </article>
-                <div class="site-feature-panel" id="fp-6" aria-hidden="true"><div class="inner"><div class="pad">
-                  <p>网络请求只用于拉取分发仓库的清单、公告与更新信息；应用内不保存任何账号标识。</p>
-                  <span class="md-chip md-chip--tonal">local data</span>
-                  <span class="md-chip md-chip--tertiary">no analytics</span>
-                </div></div></div>
-              </div>
-            </section>
-
-            <!-- 02 WRIST -->
-            <section class="site-section" id="wrist" aria-label="手环端界面">
-              <div class="site-section-head">
-                <div>
-                  <span class="site-kicker">02 · Wrist Engine</span>
-                  <h2 class="site-h2">六套页面，逐一编写</h2>
-                </div>
-                <p>从胶囊屏到圆屏，布局不走等比缩放。设置、菜单、同步页与关于页按机型分别实现，保证每种屏幕比例下都不错位。以下为 212×520 胶囊屏的真实运行画面，方屏与圆屏为对应外壳预览。</p>
-              </div>
-
-              <div class="site-panel">
-                <div class="site-wrist-stage">
-                  <div class="site-devices">
-                    <!-- capsule -->
-                    <div class="site-dev is-band" aria-label="胶囊屏阅读界面真实画面">
-                      <span class="strap t"></span>
-                      <div class="case"><div class="scr"><img class="site-wui-shot" src="assets/shots/band-read.png" alt="胶囊屏阅读页真实画面"></div></div>
-                      <span class="strap b"></span>
-                    </div>
-                    <!-- square -->
-                    <div class="site-dev is-square" aria-label="方屏本篇菜单真实画面">
-                      <span class="strap t"></span>
-                      <div class="case"><div class="scr"><img class="site-wui-shot" src="assets/shots/band-menu.png" alt="方屏外壳内的本篇菜单真实画面"></div></div>
-                      <span class="strap b"></span>
-                    </div>
-                    <!-- round -->
-                    <div class="site-dev is-round" aria-label="圆屏阅读界面真实画面">
-                      <span class="strap t"></span>
-                      <div class="case"><div class="scr"><img class="site-wui-shot" src="assets/shots/band-read2.png" alt="圆屏外壳内的阅读页真实画面"></div></div>
-                      <span class="strap b"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="site-shots site-wrist-shots" aria-label="手环端真实画面">
-                  <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/band-read.png" data-cap="阅读页：背景、立绘与对话框分层显示">
-                    <div class="frame"><img src="assets/shots/band-read.png" alt="手环阅读页真实画面" width="212" height="520"></div>
-                    <figcaption><b>01</b><span>阅读页 · 背景与立绘</span></figcaption>
-                  </figure>
-                  <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/band-menu.png" data-cap="本篇菜单：从上次开始、开始游戏、读取存档、游戏同步、系统设定">
-                    <div class="frame"><img src="assets/shots/band-menu.png" alt="手环本篇菜单真实画面" width="212" height="520"></div>
-                    <figcaption><b>02</b><span>本篇菜单 · 纵向排布</span></figcaption>
-                  </figure>
-                  <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/band-confirm.png" data-cap="重开游戏确认弹窗：标题、说明与按钮纵向分层">
-                    <div class="frame"><img src="assets/shots/band-confirm.png" alt="手环确认弹窗真实画面" width="212" height="520"></div>
-                    <figcaption><b>03</b><span>确认弹窗 · 纵向分层</span></figcaption>
-                  </figure>
-                  <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/band-read2.png" data-cap="阅读页 · 说话人标签与对话推进">
-                    <div class="frame"><img src="assets/shots/band-read2.png" alt="手环阅读页对话真实画面" width="212" height="520"></div>
-                    <figcaption><b>04</b><span>阅读页 · 说话人与对话</span></figcaption>
-                  </figure>
-                </div>
-
-                <div class="site-wrist-specs">
-                  <div class="site-spec">
-                    <h4><svg class="md-icon" width="16" height="16"><use href="#i-sliders"/></svg>设置</h4>
-                    <p>字号 · 字体亮度 · 文字透明度 · 文字速度 · 自动播放间隔 · 粗体 · 自动保存 · 屏幕常亮 · 低亮度 · 振动 · 重置</p>
-                  </div>
-                  <div class="site-spec">
-                    <h4><svg class="md-icon" width="16" height="16"><use href="#i-menu"/></svg>菜单</h4>
-                    <p>从上次开始 · 开始游戏 · 读取存档 · 游戏同步 · 系统设定</p>
-                  </div>
-                  <div class="site-spec">
-                    <h4><svg class="md-icon" width="16" height="16"><use href="#i-sync"/></svg>同步</h4>
-                    <p>等待连接 → 选择作品 → 传输中（进度与失败原因）→ 完成</p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- 03 GALLERY -->
-            <section class="site-section" id="gallery" aria-label="手机端界面">
-              <div class="site-section-head">
-                <div>
-                  <span class="site-kicker">03 · Phone App</span>
-                  <h2 class="site-h2">手机端，看得见的克制</h2>
-                </div>
-                <p>Material 3 Expressive 的层次、留白与反馈。以下均为真实运行画面；内容库保留在应用内，官网不展示作品列表。横向滑动，点击放大。</p>
-              </div>
-
-              <div class="site-shots">
-                <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/settings.png" data-cap="设置：消息、更新与关于、网络、存储、缓存、外观集中在一页">
-                  <div class="frame"><img src="assets/shots/settings.png" alt="手机端设置页截图" width="420" height="880"></div>
-                  <figcaption><b>01</b>设置<span>版本、更新与分组入口</span></figcaption>
-                </figure>
-                <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/network.png" data-cap="网络与节点：自动测速或手动固定，节点池可强制刷新">
-                  <div class="frame"><img src="assets/shots/network.png" alt="网络与节点页截图" width="420" height="880"></div>
-                  <figcaption><b>02</b>网络与节点<span>自动测速 · 镜像池 · 手动固定</span></figcaption>
-                </figure>
-                <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/notices.png" data-cap="公告与消息：来自分发仓库的更新说明，支持下拉刷新">
-                  <div class="frame"><img src="assets/shots/notices.png" alt="公告与消息页截图" width="420" height="880"></div>
-                  <figcaption><b>03</b>公告与消息<span>版本说明与使用指南</span></figcaption>
-                </figure>
-                <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/transfer.png" data-cap="传输：未连接时给出准备提示，连接后显示实时进度">
-                  <div class="frame"><img src="assets/shots/transfer.png" alt="传输页截图" width="420" height="880"></div>
-                  <figcaption><b>04</b>传输<span>准备步骤与实时进度</span></figcaption>
-                </figure>
-                <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/cache.png" data-cap="图片缓存：按作品逐项或全部清理已缓存封面">
-                  <div class="frame"><img src="assets/shots/cache.png" alt="图片缓存页截图" width="420" height="880"></div>
-                  <figcaption><b>05</b>图片缓存<span>逐项或全部清理</span></figcaption>
-                </figure>
-                <figure class="site-shot" tabindex="0" role="button" data-src="assets/shots/library.png" data-cap="游戏库：空态同样有引导，安装后在此进入阅读">
-                  <div class="frame"><img src="assets/shots/library.png" alt="游戏库空态截图" width="420" height="880"></div>
-                  <figcaption><b>06</b>游戏库<span>空态引导与本地作品</span></figcaption>
-                </figure>
-              </div>
-            </section>
-
-            <!-- 04 DOWNLOAD -->
-            <section class="site-section" id="devices" aria-label="下载">
-              <div class="site-section-head">
-                <div>
-                  <span class="site-kicker">04 · Download</span>
-                  <h2 class="site-h2">选择你的设备</h2>
-                </div>
-                <p>安装包统一通过夸克网盘分发，点击即跳转；本页不托管文件，也不展示作品内容。</p>
-              </div>
-
-              <!-- Phone panel -->
-              <article class="md-lead-post site-phone-panel">
-                <span class="md-shape-stamp shape-sunny" aria-hidden="true">
-                  <svg class="md-icon" width="30" height="30"><use href="#i-phone"/></svg>
-                </span>
-                <div>
-                  <div class="md-row-meta">
-                    <span class="md-tonal-badge md-tonal-badge--surface">手机端 · Android 8.0+</span>
-                    <span class="site-dim" style="opacity:.8;">三架构 · 文件夹分享</span>
-                  </div>
-                  <h3 class="md-lead-title">目遇 手机端<span>26.12.22</span></h3>
-                  <p class="md-lead-excerpt">浏览内容、导入 .vpkg、管理本地库，并把资源分片传输到手环。分享文件夹内含三份 APK，按手机架构任选其一。</p>
-                  <div class="site-lead-foot">
-                    <div class="md-split-btn">
-                      <a class="md-split-main" href="https://pan.quark.cn/s/41f3c5f37d35" target="_blank" rel="noopener">在夸克网盘打开</a>
-                      <a class="md-split-end" href="https://pan.quark.cn/s/41f3c5f37d35" target="_blank" rel="noopener" aria-label="打开夸克网盘">
-                        <svg class="md-icon" width="18" height="18"><use href="#i-external"/></svg>
-                      </a>
-                    </div>
-                    <span class="site-lead-note" style="opacity:.78;">永久有效 · 无需提取码</span>
-                  </div>
-                </div>
-                <div class="site-arch-list" aria-label="APK 架构">
-                  <div class="site-arch"><div><b>arm64-v8a</b><small>主流 64 位机型</small></div><em>22.6 MB</em></div>
-                  <div class="site-arch"><div><b>armeabi-v7a</b><small>32 位机型</small></div><em>20.0 MB</em></div>
-                  <div class="site-arch"><div><b>x86_64</b><small>模拟器 / 桌面环境</small></div><em>24.2 MB</em></div>
-                </div>
-              </article>
-
-              <!-- Band filter -->
-              <nav class="md-connected-group" id="deviceFilter" aria-label="按屏幕类型筛选">
-                <button type="button" class="md-connected-btn is-selected" data-filter="all">全部设备<span class="md-connected-count">6</span></button>
-                <button type="button" class="md-connected-btn" data-filter="capsule">胶囊屏<span class="md-connected-count">2</span></button>
-                <button type="button" class="md-connected-btn" data-filter="square">方屏<span class="md-connected-count">3</span></button>
-                <button type="button" class="md-connected-btn" data-filter="round">圆屏<span class="md-connected-count">1</span></button>
-              </nav>
-
-              <!-- Band rows -->
-              <div class="md-grouped-feed" id="bandList" style="margin-top:10px;">
-                <a class="md-post-row site-dev-row" id="dev-band" data-shape="capsule" href="https://pan.quark.cn/s/8b0677058d8e" target="_blank" rel="noopener">
-                  <span class="md-shape-stamp shape-cookie9 tone-primary"><svg class="md-icon" width="24" height="24"><use href="#i-capsule"/></svg></span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">band</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">192×490</span>
-                      <span class="site-dim">胶囊屏</span>
-                    </div>
-                    <h3 class="md-row-title">小米手环 9</h3>
-                    <p class="md-row-excerpt">Ocula-26.12.22-band.rpk · 371 KB</p>
-                    <div class="md-row-foot">
-                      <span class="md-metric"><svg class="md-icon" width="15" height="15"><use href="#i-cloud"/></svg><span>夸克网盘 · 永久有效</span></span>
-                    </div>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-download"/></svg></span>
-                </a>
-                <a class="md-post-row site-dev-row" id="dev-o66" data-shape="capsule" href="https://pan.quark.cn/s/61ca07aaab91" target="_blank" rel="noopener">
-                  <span class="md-shape-stamp shape-clover tone-tertiary"><svg class="md-icon" width="24" height="24"><use href="#i-capsule"/></svg></span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">o66</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">212×520</span>
-                      <span class="site-dim">胶囊屏</span>
-                    </div>
-                    <h3 class="md-row-title">小米手环 10 / 11</h3>
-                    <p class="md-row-excerpt">Ocula-26.12.22-o66.rpk · 359 KB</p>
-                    <div class="md-row-foot">
-                      <span class="md-metric"><svg class="md-icon" width="15" height="15"><use href="#i-cloud"/></svg><span>夸克网盘 · 永久有效</span></span>
-                    </div>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-download"/></svg></span>
-                </a>
-                <a class="md-post-row site-dev-row" id="dev-n67" data-shape="square" href="https://pan.quark.cn/s/98e8f8981dfe" target="_blank" rel="noopener">
-                  <span class="md-shape-stamp shape-sunny tone-secondary"><svg class="md-icon" width="24" height="24"><use href="#i-square"/></svg></span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">n67</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">336×480</span>
-                      <span class="site-dim">方屏</span>
-                    </div>
-                    <h3 class="md-row-title">小米手环 8 Pro / 9 Pro</h3>
-                    <p class="md-row-excerpt">Ocula-26.12.22-n67.rpk · 404 KB</p>
-                    <div class="md-row-foot">
-                      <span class="md-metric"><svg class="md-icon" width="15" height="15"><use href="#i-cloud"/></svg><span>夸克网盘 · 永久有效</span></span>
-                    </div>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-download"/></svg></span>
-                </a>
-                <a class="md-post-row site-dev-row" id="dev-p67" data-shape="square" href="https://pan.quark.cn/s/63ebf89e8b8c" target="_blank" rel="noopener">
-                  <span class="md-shape-stamp shape-gem tone-primary"><svg class="md-icon" width="24" height="24"><use href="#i-square"/></svg></span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">p67</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">336×480</span>
-                      <span class="site-dim">方屏</span>
-                    </div>
-                    <h3 class="md-row-title">小米手环 10 Pro</h3>
-                    <p class="md-row-excerpt">Ocula-26.12.22-p67.rpk · 404 KB</p>
-                    <div class="md-row-foot">
-                      <span class="md-metric"><svg class="md-icon" width="15" height="15"><use href="#i-cloud"/></svg><span>夸克网盘 · 永久有效</span></span>
-                    </div>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-download"/></svg></span>
-                </a>
-                <a class="md-post-row site-dev-row" id="dev-rw" data-shape="square" href="https://pan.quark.cn/s/7592e0bda24b" target="_blank" rel="noopener">
-                  <span class="md-shape-stamp shape-arch tone-tertiary"><svg class="md-icon" width="24" height="24"><use href="#i-square"/></svg></span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">rw</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">432×514</span>
-                      <span class="site-dim">方屏</span>
-                    </div>
-                    <h3 class="md-row-title">Redmi Watch 5 / 6</h3>
-                    <p class="md-row-excerpt">Ocula-26.12.22-rw.rpk · 381 KB</p>
-                    <div class="md-row-foot">
-                      <span class="md-metric"><svg class="md-icon" width="15" height="15"><use href="#i-cloud"/></svg><span>夸克网盘 · 永久有效</span></span>
-                    </div>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-download"/></svg></span>
-                </a>
-                <a class="md-post-row site-dev-row" id="dev-o62" data-shape="round" href="https://pan.quark.cn/s/8ec9a38d563f" target="_blank" rel="noopener">
-                  <span class="md-shape-stamp shape-flower tone-secondary"><svg class="md-icon" width="24" height="24"><use href="#i-round"/></svg></span>
-                  <div>
-                    <div class="md-row-meta">
-                      <span class="md-tonal-badge">o62</span>
-                      <span class="md-tonal-badge md-tonal-badge--accent">480×480</span>
-                      <span class="site-dim">圆屏</span>
-                    </div>
-                    <h3 class="md-row-title">小米手表 S3 / S4 / S5</h3>
-                    <p class="md-row-excerpt">Ocula-26.12.22-o62.rpk · 580 KB</p>
-                    <div class="md-row-foot">
-                      <span class="md-metric"><svg class="md-icon" width="15" height="15"><use href="#i-cloud"/></svg><span>夸克网盘 · 永久有效</span></span>
-                    </div>
-                  </div>
-                  <span class="md-row-go" aria-hidden="true"><svg class="md-icon" width="18" height="18"><use href="#i-download"/></svg></span>
-                </a>
-              </div>
-              <p class="site-empty-note" id="emptyNote">该分类下暂无设备</p>
-              <p class="site-dl-foot">不确定机型？在手表「设置 → 关于」查看分辨率，对照上表选择；处于两代之间时，以分辨率与屏幕形状为准。所有包均为 26.12.22 构建，与手机端版本号一致。</p>
-            </section>
-
-            <!-- 05 FAQ -->
-            <section class="site-section" id="faq" aria-label="常见问题">
-              <div class="site-section-head">
-                <div>
-                  <span class="site-kicker">05 · FAQ</span>
-                  <h2 class="site-h2">常见问题</h2>
-                </div>
-                <p>还有别的疑问，可以在 <a href="https://github.com/hrk666666/ocula-band" target="_blank" rel="noopener">GitHub 仓库</a> 提交 Issue。</p>
-              </div>
-
-              <div class="site-faq-list">
-                <details class="site-faq">
-                  <summary><span class="faq-q">Q1</span>手机端必须配合手环才能用吗？<span class="faq-toggle"><svg class="md-icon" width="16" height="16"><use href="#i-plus"/></svg></span></summary>
-                  <div class="faq-body">不是。手机端可以独立完成浏览、导入、管理与传输准备；手环端负责在手腕上阅读。没有手环时，手机端仍可作为本地作品管理器使用。</div>
-                </details>
-                <details class="site-faq">
-                  <summary><span class="faq-q">Q2</span>手环端为什么按机型分成六个包？<span class="faq-toggle"><svg class="md-icon" width="16" height="16"><use href="#i-plus"/></svg></span></summary>
-                  <div class="faq-body">胶囊屏、方屏与圆屏的比例、圆角和可读宽度完全不同。目遇为每个机型单独编写页面与坐标，而不是把一套界面等比缩放，所以需要选择与设备匹配的 rpk。</div>
-                </details>
-                <details class="site-faq">
-                  <summary><span class="faq-q">Q3</span>为什么安装包只提供夸克网盘链接？<span class="faq-toggle"><svg class="md-icon" width="16" height="16"><use href="#i-plus"/></svg></span></summary>
-                  <div class="faq-body">这是当前的分发方式：安装包只通过网盘分享页提供，官网不托管文件、不提供站内直链；链接永久有效且无需提取码。</div>
-                </details>
-                <details class="site-faq">
-                  <summary><span class="faq-q">Q4</span>作品内容在哪里获取？<span class="faq-toggle"><svg class="md-icon" width="16" height="16"><use href="#i-plus"/></svg></span></summary>
-                  <div class="faq-body">内容库与作品列表都保留在应用内：在手机端「浏览」页查看并获取内容包，导入后可在「游戏库」管理。官网不展示作品列表，也不提供内容下载。</div>
-                </details>
-                <details class="site-faq">
-                  <summary><span class="faq-q">Q5</span>需要哪些系统版本？<span class="faq-toggle"><svg class="md-icon" width="16" height="16"><use href="#i-plus"/></svg></span></summary>
-                  <div class="faq-body">手机端要求 Android 8.0 及以上，提供 arm64-v8a、armeabi-v7a 与 x86_64 三种架构；手环端是 Vela 应用包（.rpk），用 Vela 安装工具导入对应机型版本。</div>
-                </details>
-                <details class="site-faq">
-                  <summary><span class="faq-q">Q6</span>会收集我的数据吗？<span class="faq-toggle"><svg class="md-icon" width="16" height="16"><use href="#i-plus"/></svg></span></summary>
-                  <div class="faq-body">不会。目遇没有账号体系、统计上报或广告组件；设置、缓存与阅读记录均保存在本机。网络请求只用于拉取分发仓库的清单、公告与更新信息。</div>
-                </details>
-                <details class="site-faq">
-                  <summary><span class="faq-q">Q7</span>项目是开源的吗？<span class="faq-toggle"><svg class="md-icon" width="16" height="16"><use href="#i-plus"/></svg></span></summary>
-                  <div class="faq-body">是，源码以 GNU GPL v3.0 发布在 GitHub（hrk666666/ocula-band）。官网界面基于开源主题 Material 3 Expressive for Typecho（MIT，爅峫 / 洛汐聚合体 / youshen2），在此致谢。</div>
-                </details>
-              </div>
-            </section>
-
-            <!-- footer -->
-            <div class="md-wavy-divider" aria-hidden="true">
-              <svg viewBox="0 0 240 12" preserveAspectRatio="none"><path d="M0,6 Q10,1 20,6 T40,6 T60,6 T80,6 T100,6 T120,6 T140,6 T160,6 T180,6 T200,6 T220,6 T240,6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-            </div>
-            <footer class="md-footer">
-              <div>© 2026 <strong>目遇 Ocula</strong> · 开发者 hrk_ · GNU GPL v3.0</div>
-              <div class="md-footer-links">
-                <a href="https://github.com/hrk666666/ocula-band" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://pan.quark.cn/s/41f3c5f37d35" target="_blank" rel="noopener">夸克网盘</a>
-                <a href="#top">回到顶部</a>
-              </div>
-            </footer>
-            <p class="site-credit">界面设计基于开源主题 <a href="https://github.com/youshen2/Material3Expressive--Typecho" target="_blank" rel="noopener">Material 3 Expressive for Typecho</a>（MIT License，作者 爅峫 / 洛汐聚合体 / youshen2）。</p>
-          </section>
-
-          <!-- SIDEBAR -->
-          <aside class="md-sidebar" role="complementary" aria-label="项目信息">
-            <section class="md-author-mini">
-              <div class="md-author-head">
-                <div class="md-avatar-shape"><img src="assets/logo.png" alt="目遇图标"></div>
-                <div>
-                  <h2 class="md-author-name">目遇 Ocula</h2>
-                  <p class="md-author-sub">Galgame 手环引擎 · hrk_</p>
-                </div>
-              </div>
-              <p class="md-author-bio">目遇之而成色。让手环在手腕上跑起文字冒险，手机端负责把内容安全送达。</p>
-              <div class="md-social-row">
-                <a class="md-chip md-chip--tonal" href="https://github.com/hrk666666/ocula-band" target="_blank" rel="noopener">
-                  <span>GitHub</span>
-                  <svg class="md-icon" width="14" height="14"><use href="#i-external"/></svg>
-                </a>
-                <a class="md-chip md-chip--tonal" href="https://pan.quark.cn/s/41f3c5f37d35" target="_blank" rel="noopener">
-                  <span>夸克网盘</span>
-                  <svg class="md-icon" width="14" height="14"><use href="#i-external"/></svg>
-                </a>
-              </div>
-            </section>
-
-            <section>
-              <h3 class="md-side-section-label">发布信息</h3>
-              <ul class="site-info-list">
-                <li><span>版本</span><span class="site-info-val">26.12.22</span></li>
-                <li><span>构建号</span><span class="site-info-val">261222</span></li>
-                <li><span>平台</span><span class="site-info-val">Android 8+</span></li>
-                <li><span>许可</span><span class="site-info-val">GPL-3.0</span></li>
-              </ul>
-            </section>
-
-            <section>
-              <h3 class="md-side-section-label">支持设备</h3>
-              <ul class="md-grouped-list">
-                <li><a href="#dev-band"><span>小米手环 9</span><span class="md-count-pill">192×490</span></a></li>
-                <li><a href="#dev-o66"><span>小米手环 10 / 11</span><span class="md-count-pill">212×520</span></a></li>
-                <li><a href="#dev-n67"><span>小米手环 8 Pro / 9 Pro</span><span class="md-count-pill">336×480</span></a></li>
-                <li><a href="#dev-p67"><span>小米手环 10 Pro</span><span class="md-count-pill">336×480</span></a></li>
-                <li><a href="#dev-rw"><span>Redmi Watch 5 / 6</span><span class="md-count-pill">432×514</span></a></li>
-                <li><a href="#dev-o62"><span>小米手表 S3 / S4 / S5</span><span class="md-count-pill">480×480</span></a></li>
-              </ul>
-            </section>
-
-            <section>
-              <h3 class="md-side-section-label">标签胶囊</h3>
-              <div class="md-tag-cloud">
-                <a class="md-chip" href="#features"># 手环引擎</a>
-                <a class="md-chip" href="#wrist"># Vela</a>
-                <a class="md-chip" href="#features"># 分片传输</a>
-                <a class="md-chip" href="#gallery"># M3E</a>
-                <a class="md-chip" href="#devices"># 夸克网盘</a>
-                <a class="md-chip" href="https://github.com/hrk666666/ocula-band" target="_blank" rel="noopener"># 开源</a>
-              </div>
-            </section>
-
-            <section>
-              <h3 class="md-side-section-label">快捷下载</h3>
-              <div class="site-side-actions">
-                <a class="md-btn md-btn--filled" href="https://pan.quark.cn/s/41f3c5f37d35" target="_blank" rel="noopener">
-                  <svg class="md-icon" width="17" height="17"><use href="#i-phone"/></svg>
-                  手机端 APK
-                </a>
-                <a class="md-btn md-btn--tonal" href="#devices">
-                  <svg class="md-icon" width="17" height="17"><use href="#i-watch"/></svg>
-                  手环端 rpk
-                </a>
-              </div>
-            </section>
-          </aside>
-        </div>
       </main>
     </div>
   </div>
@@ -778,15 +359,15 @@
 
 <!-- Mobile floating dock -->
 <nav class="md-mobile-dock" aria-label="移动端导航">
-  <a class="md-dock-item is-active" data-dock="top" href="#top">
+  <a class="md-dock-item is-active" data-dock="index" href="index.html">
     <svg class="md-icon" width="20" height="20"><use href="#i-home"/></svg>
     <span>概览</span>
   </a>
-  <a class="md-dock-item" data-dock="wrist" href="#wrist">
+  <a class="md-dock-item" data-dock="wrist" href="wrist.html">
     <svg class="md-icon" width="20" height="20"><use href="#i-watch"/></svg>
     <span>手环</span>
   </a>
-  <a class="md-dock-item" data-dock="devices" href="#devices">
+  <a class="md-dock-item" data-dock="download" href="download.html">
     <svg class="md-icon" width="20" height="20"><use href="#i-download"/></svg>
     <span>下载</span>
   </a>
@@ -823,7 +404,7 @@
   <div class="md-dialog site-cmd-dialog">
     <div class="md-search-form">
       <svg class="md-icon" width="19" height="19"><use href="#i-search"/></svg>
-      <input id="md-search-input" type="text" placeholder="跳转到区块、设备或下载…" autocomplete="off" aria-label="快速跳转">
+      <input id="md-search-input" type="text" placeholder="跳转到页面或下载…" autocomplete="off" aria-label="快速跳转">
     </div>
     <div class="site-cmd-list" id="cmdList" role="listbox" aria-label="结果"></div>
     <div class="md-search-tips">
@@ -841,6 +422,17 @@
 <!-- Lightbox -->
 <div id="md-lightbox" class="md-scrim" aria-hidden="true">
   <img id="md-lightbox-img" class="md-lightbox-img" alt="">
+</div>
+
+<!-- Quark gate modal -->
+<div id="oc-gate-modal" class="oc-gate-modal" role="dialog" aria-modal="true" aria-label="需要夸克浏览器">
+  <div class="oc-gate-card">
+    <div class="oc-gate-ico"><svg class="md-icon" width="30" height="30"><use href="#i-download"/></svg></div>
+    <h3>请使用夸克浏览器打开</h3>
+    <p>下载链接仅在夸克浏览器中提供。请复制当前网址，用夸克浏览器打开本页后即可获取手机端与手环端安装包。</p>
+    <button type="button" class="oc-btn oc-btn--primary" id="oc-gate-copy">复制本页网址</button>
+    <button type="button" class="oc-btn oc-btn--outline" id="oc-gate-close" style="margin-top:10px;">知道了</button>
+  </div>
 </div>
 
 <!-- Snackbar -->

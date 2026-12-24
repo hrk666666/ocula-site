@@ -1,291 +1,247 @@
-/* Ocula 官网交互：特性展开 / 设备筛选 / 快捷跳转 / 灯箱 / 自定义种子色 */
 (function () {
   'use strict';
 
-  var html = document.documentElement;
-
   /* ---------------------------------------------------------------------
-     1. Feature accordion rows
+     0. Quark browser gate
      --------------------------------------------------------------------- */
-  var features = document.querySelectorAll('.site-feature');
+  var ua = navigator.userAgent || '';
+  var isQuark = /quark|qbrowse/i.test(ua);
+  var gateBanner = document.getElementById('oc-gate-banner');
+  var gateText = document.getElementById('oc-gate-text');
+  var gateTag = document.getElementById('oc-gate-tag');
+  var gateModal = document.getElementById('oc-gate-modal');
 
-  function toggleFeature(row, force) {
-    var panel = document.getElementById(row.getAttribute('aria-controls'));
-    if (!panel) return;
-    var next = typeof force === 'boolean' ? force : !row.classList.contains('is-open');
-    features.forEach(function (other) {
-      if (other !== row && other.classList.contains('is-open')) {
-        other.classList.remove('is-open');
-        other.setAttribute('aria-expanded', 'false');
-        var op = document.getElementById(other.getAttribute('aria-controls'));
-        if (op) {
-          op.classList.remove('is-open');
-          op.setAttribute('aria-hidden', 'true');
-        }
-      }
-    });
-    row.classList.toggle('is-open', next);
-    row.setAttribute('aria-expanded', next ? 'true' : 'false');
-    panel.classList.toggle('is-open', next);
-    panel.setAttribute('aria-hidden', next ? 'false' : 'true');
+  if (gateBanner && gateText) {
+    if (isQuark) {
+      gateBanner.classList.add('is-quark');
+      gateText.innerHTML = '<b>已识别夸克浏览器</b> · 下载链接已解锁，点击即可前往夸克网盘。';
+      if (gateTag) gateTag.textContent = 'QUARK OK';
+    } else {
+      gateText.innerHTML = '<b>当前不是夸克浏览器</b> · 下载链接仅在夸克浏览器中开放，请用夸克打开本页后再下载。';
+      if (gateTag) gateTag.textContent = 'LOCKED';
+    }
   }
 
+  function openGate() {
+    if (gateModal) gateModal.classList.add('is-open');
+  }
+  function closeGate() {
+    if (gateModal) gateModal.classList.remove('is-open');
+  }
+  var gateClose = document.getElementById('oc-gate-close');
+  var gateCopy = document.getElementById('oc-gate-copy');
+  if (gateClose) gateClose.addEventListener('click', closeGate);
+  if (gateModal) gateModal.addEventListener('click', function (e) {
+    if (e.target === gateModal) closeGate();
+  });
+  if (gateCopy) gateCopy.addEventListener('click', function () {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { showToast('网址已复制'); }, function () { showToast('请手动复制网址栏'); });
+    } else {
+      showToast('请手动复制网址栏');
+    }
+  });
+
+  function showToast(msg) {
+    var el = document.getElementById('md-snackbar');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-open');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('is-open'); }, 2400);
+  }
+
+  var dlBtns = document.querySelectorAll('[data-quark-href]');
+  dlBtns.forEach(function (btn) {
+    var href = btn.getAttribute('data-quark-href');
+    if (isQuark) {
+      btn.setAttribute('data-href', href);
+      btn.addEventListener('click', function () {
+        window.open(href, '_blank', 'noopener');
+      });
+    } else {
+      btn.classList.add('is-locked');
+      btn.addEventListener('click', openGate);
+    }
+  });
+
+  /* ---------------------------------------------------------------------
+     1. Feature accordion (index)
+     --------------------------------------------------------------------- */
+  var features = Array.prototype.slice.call(document.querySelectorAll('.site-feature'));
+  function toggleFeature(row, force) {
+    var open = typeof force === 'boolean' ? force : row.getAttribute('aria-expanded') !== 'true';
+    features.forEach(function (other) {
+      var isTarget = other === row;
+      var active = isTarget && open;
+      other.setAttribute('aria-expanded', active ? 'true' : 'false');
+      other.classList.toggle('is-open', active);
+      var panel = document.getElementById(other.getAttribute('aria-controls'));
+      if (panel) {
+        panel.setAttribute('aria-hidden', active ? 'false' : 'true');
+        panel.classList.toggle('is-open', active);
+      }
+    });
+  }
   features.forEach(function (row) {
     row.addEventListener('click', function () { toggleFeature(row); });
     row.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleFeature(row);
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFeature(row); }
     });
   });
 
   /* ---------------------------------------------------------------------
-     2. Device filter (connected button group)
+     2. Reveal on scroll + hero parallax
      --------------------------------------------------------------------- */
-  var filterNav = document.getElementById('deviceFilter');
-  var devRows = Array.prototype.slice.call(document.querySelectorAll('.site-dev-row'));
-  var emptyNote = document.getElementById('emptyNote');
-
-  function applyFilter(shape) {
-    var visible = 0;
-    devRows.forEach(function (row) {
-      var match = shape === 'all' || row.getAttribute('data-shape') === shape;
-      row.classList.toggle('is-hidden', !match);
-      row.classList.remove('is-first', 'is-last');
-      if (match) {
-        if (visible === 0) row.classList.add('is-first');
-        visible++;
-      }
-    });
-    var shown = devRows.filter(function (r) { return !r.classList.contains('is-hidden'); });
-    if (shown.length) shown[shown.length - 1].classList.add('is-last');
-    if (emptyNote) emptyNote.classList.toggle('is-visible', shown.length === 0);
-    if (filterNav) {
-      filterNav.querySelectorAll('.md-connected-btn').forEach(function (btn) {
-        btn.classList.toggle('is-selected', btn.getAttribute('data-filter') === shape);
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.oc-reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  if (filterNav) {
-    filterNav.addEventListener('click', function (e) {
-      var btn = e.target.closest('.md-connected-btn');
-      if (!btn) return;
-      applyFilter(btn.getAttribute('data-filter'));
+  var hero = document.querySelector('.oc-hero');
+  var phoneCard = document.querySelector('.oc-phone-card');
+  var bandCard = document.querySelector('.oc-band-card');
+  if (hero && phoneCard && bandCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / r.width - 0.5;
+      var ny = (e.clientY - r.top) / r.height - 0.5;
+      phoneCard.style.transform = 'translate3d(' + (nx * -14) + 'px,' + (ny * -10) + 'px,0) rotate(-5deg)';
+      bandCard.style.transform = 'translate3d(' + (nx * 16) + 'px,' + (ny * 12) + 'px,0) rotate(6deg)';
+    });
+    hero.addEventListener('pointerleave', function () {
+      phoneCard.style.transform = '';
+      bandCard.style.transform = '';
     });
   }
-
-  /* sidebar device links: reset filter before jumping to a hidden row */
-  document.querySelectorAll('a[href^="#dev-"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      applyFilter('all');
-    });
-  });
 
   /* ---------------------------------------------------------------------
-     3. Quick jump command palette (⌘K / Ctrl+K)
+     3. Command palette (⌘K) — cross-page navigation
      --------------------------------------------------------------------- */
   var commands = [
-    { t: '概览', s: '页面顶部', i: 'i-home', href: '#top' },
-    { t: '核心特性', s: '6 项能力', i: 'i-spark', href: '#features' },
-    { t: '手环端界面', s: '六套页面，逐一编写', i: 'i-watch', href: '#wrist' },
-    { t: '手机端界面', s: '真实运行画面', i: 'i-image', href: '#gallery' },
-    { t: '下载 · 手机端 APK', s: '夸克网盘 · 3 架构', i: 'i-phone', href: 'https://pan.quark.cn/s/41f3c5f37d35', ext: true },
-    { t: '下载 · 手环端 rpk', s: '按机型选择', i: 'i-download', href: '#devices' },
-    { t: '小米手环 9', s: 'band · 192×490 · 夸克网盘', i: 'i-capsule', href: 'https://pan.quark.cn/s/8b0677058d8e', ext: true },
-    { t: '小米手环 10 / 11', s: 'o66 · 212×520 · 夸克网盘', i: 'i-capsule', href: 'https://pan.quark.cn/s/61ca07aaab91', ext: true },
-    { t: '小米手环 8 Pro / 9 Pro', s: 'n67 · 336×480 · 夸克网盘', i: 'i-square', href: 'https://pan.quark.cn/s/98e8f8981dfe', ext: true },
-    { t: '小米手环 10 Pro', s: 'p67 · 336×480 · 夸克网盘', i: 'i-square', href: 'https://pan.quark.cn/s/63ebf89e8b8c', ext: true },
-    { t: 'Redmi Watch 5 / 6', s: 'rw · 432×514 · 夸克网盘', i: 'i-square', href: 'https://pan.quark.cn/s/7592e0bda24b', ext: true },
-    { t: '小米手表 S3 / S4 / S5', s: 'o62 · 480×480 · 夸克网盘', i: 'i-round', href: 'https://pan.quark.cn/s/8ec9a38d563f', ext: true },
-    { t: '常见问题', s: '7 条解答', i: 'i-help', href: '#faq' },
-    { t: 'GitHub 仓库', s: '源码 · GPL-3.0', i: 'i-github', href: 'https://github.com/hrk666666/ocula-band', ext: true }
+    { label: '概览 · 首页', hint: 'index.html', url: 'index.html', icon: 'i-home' },
+    { label: '手环端 · 真实画面与机型', hint: 'wrist.html', url: 'wrist.html', icon: 'i-watch' },
+    { label: '手机端 · 界面实景', hint: 'phone.html', url: 'phone.html', icon: 'i-image' },
+    { label: '下载 · 手机端与六机型', hint: 'download.html', url: 'download.html', icon: 'i-download' },
+    { label: '关于 · 常见问题', hint: 'about.html', url: 'about.html', icon: 'i-help' },
+    { label: 'GitHub 仓库', hint: 'github.com', url: 'https://github.com/hrk666666/ocula-band', icon: 'i-github', ext: true },
   ];
-
-  var scrim = document.getElementById('md-search-scrim');
-  var cmdInput = document.getElementById('md-search-input');
   var cmdList = document.getElementById('cmdList');
-  var cmdIndex = 0;
+  var cmdInput = document.getElementById('md-search-input');
   var cmdShown = [];
-
-  function closeCmd() {
-    if (scrim) scrim.classList.remove('is-open');
-  }
+  var cmdIdx = 0;
 
   function runCommand(cmd) {
     if (!cmd) return;
-    closeCmd();
-    if (cmd.ext) {
-      window.open(cmd.href, '_blank', 'noopener');
-    } else if (cmd.href.indexOf('#dev-') === 0) {
-      applyFilter('all');
-      var target = document.querySelector(cmd.href);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else {
-      var el = document.querySelector(cmd.href);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (cmd.ext) window.open(cmd.url, '_blank', 'noopener');
+    else window.location.href = cmd.url;
   }
-
   function highlightCmd(idx) {
-    if (!cmdShown.length) return;
-    cmdIndex = (idx + cmdShown.length) % cmdShown.length;
+    if (!cmdList) return;
+    cmdIdx = Math.max(0, Math.min(idx, cmdShown.length - 1));
     cmdList.querySelectorAll('.cmd-item').forEach(function (el, i) {
-      el.classList.toggle('is-active', i === cmdIndex);
-      if (i === cmdIndex) el.scrollIntoView({ block: 'nearest' });
+      el.classList.toggle('is-active', i === cmdIdx);
     });
   }
-
   function renderCommands(query) {
     if (!cmdList) return;
     var q = (query || '').trim().toLowerCase();
     cmdShown = commands.filter(function (c) {
-      return !q || c.t.toLowerCase().indexOf(q) !== -1 || c.s.toLowerCase().indexOf(q) !== -1;
+      return !q || c.label.toLowerCase().indexOf(q) !== -1 || c.hint.toLowerCase().indexOf(q) !== -1;
     });
-    cmdIndex = 0;
     cmdList.innerHTML = '';
-    if (!cmdShown.length) {
-      var empty = document.createElement('div');
-      empty.className = 'cmd-empty';
-      empty.textContent = '没有匹配的条目，试试「手环」「下载」或「FAQ」';
-      cmdList.appendChild(empty);
-      return;
-    }
     cmdShown.forEach(function (c, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'cmd-item' + (i === 0 ? ' is-active' : '');
-      btn.setAttribute('role', 'option');
-      btn.innerHTML =
-        '<svg class="md-icon" width="18" height="18" aria-hidden="true"><use href="#' + c.i + '"/></svg>' +
-        '<span></span><small></small>';
-      btn.querySelector('span').textContent = c.t;
-      btn.querySelector('small').textContent = c.s;
+      btn.innerHTML = '<svg class="md-icon" width="18" height="18"><use href="#' + c.icon + '"/></svg>' +
+        '<span class="cmd-label">' + c.label + '</span><span class="cmd-hint">' + c.hint + '</span>';
       btn.addEventListener('click', function () { runCommand(c); });
       btn.addEventListener('pointermove', function () { highlightCmd(i); });
       cmdList.appendChild(btn);
     });
+    cmdIdx = 0;
   }
 
+  var searchScrim = document.getElementById('md-search-scrim');
   if (cmdInput) {
     cmdInput.addEventListener('input', function () { renderCommands(cmdInput.value); });
     cmdInput.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown') { e.preventDefault(); highlightCmd(cmdIndex + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); highlightCmd(cmdIndex - 1); }
-      else if (e.key === 'Enter') { e.preventDefault(); runCommand(cmdShown[cmdIndex]); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); highlightCmd(cmdIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); highlightCmd(cmdIdx - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); runCommand(cmdShown[cmdIdx]); }
     });
-  }
-
-  if (scrim) {
-    /* md3e.js toggles is-open when search triggers are clicked; reset state on open */
     new MutationObserver(function () {
-      if (scrim.classList.contains('is-open')) {
-        if (cmdInput) cmdInput.value = '';
+      if (searchScrim && searchScrim.classList.contains('is-open')) {
+        cmdInput.value = '';
         renderCommands('');
+        setTimeout(function () { cmdInput.focus(); }, 30);
       }
-    }).observe(scrim, { attributes: true, attributeFilter: ['class'] });
-    renderCommands('');
+    }).observe(searchScrim || document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ---------------------------------------------------------------------
-     4. Screenshot lightbox (md3e.js handles closing + Esc)
+     4. Screenshot lightbox
      --------------------------------------------------------------------- */
   var lightbox = document.getElementById('md-lightbox');
   var lightboxImg = document.getElementById('md-lightbox-img');
-  var shots = document.querySelectorAll('.site-shot');
-
   function openShot(fig) {
     if (!lightbox || !lightboxImg) return;
     lightboxImg.src = fig.getAttribute('data-src');
     lightboxImg.alt = fig.querySelector('img') ? (fig.querySelector('img').alt || '') : '';
     lightbox.classList.add('is-open');
   }
-
-  shots.forEach(function (fig) {
+  document.querySelectorAll('.oc-shot').forEach(function (fig) {
     fig.addEventListener('click', function () { openShot(fig); });
     fig.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openShot(fig);
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShot(fig); }
     });
   });
 
   /* ---------------------------------------------------------------------
-     5. Active rail / dock section
-     --------------------------------------------------------------------- */
-  var sections = ['top', 'features', 'wrist', 'gallery', 'devices', 'faq']
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
-
-  function updateActiveNav() {
-    var y = (window.scrollY || document.documentElement.scrollTop) + window.innerHeight * 0.3;
-    var current = 'top';
-    sections.forEach(function (sec) {
-      if (sec.offsetTop <= y) current = sec.id;
-    });
-    document.querySelectorAll('[data-rail]').forEach(function (a) {
-      a.classList.toggle('is-active', a.getAttribute('data-rail') === current);
-    });
-    document.querySelectorAll('[data-dock]').forEach(function (a) {
-      a.classList.toggle('is-active', a.getAttribute('data-dock') === current);
-    });
-  }
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  window.addEventListener('resize', updateActiveNav);
-  updateActiveNav();
-
-  /* ---------------------------------------------------------------------
-     6. Custom seed color picker
+     5. Custom seed color + theme-color sync
      --------------------------------------------------------------------- */
   var seedPicker = document.getElementById('seedPicker');
   var seedHex = document.getElementById('seedHex');
   var seedSwatch = document.getElementById('seedSwatch');
   var customBtn = document.querySelector('[data-set-palette="custom"]');
 
-  function applySeed(hex, persist) {
-    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
-    html.style.setProperty('--site-seed', hex);
-    if (seedHex) seedHex.textContent = hex.toUpperCase();
-    if (seedPicker) seedPicker.value = hex;
-    if (seedSwatch) seedSwatch.style.background = hex;
-    if (persist) {
-      try { localStorage.setItem('md3e_custom_seed', hex); } catch (e) {}
-    }
+  function syncThemeColor() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    var s = getComputedStyle(document.documentElement);
+    var c = s.getPropertyValue('--md-surface').trim();
+    if (c) meta.setAttribute('content', c);
   }
-
-  var savedSeed = '#5D3FD3';
-  try { savedSeed = localStorage.getItem('md3e_custom_seed') || '#5D3FD3'; } catch (e) {}
-  applySeed(savedSeed, false);
-
+  function applySeed(hex, persist) {
+    if (!hex) return;
+    document.documentElement.style.setProperty('--site-seed', hex);
+    if (seedPicker) seedPicker.value = hex;
+    if (seedHex) seedHex.textContent = hex.toUpperCase();
+    if (seedSwatch) seedSwatch.style.background = hex;
+    if (customBtn) customBtn.click();
+    if (persist) { try { localStorage.setItem('md3e_custom_seed', hex); } catch (e) {} }
+    syncThemeColor();
+  }
   if (seedPicker) {
-    seedPicker.addEventListener('input', function () {
-      applySeed(seedPicker.value, true);
-      if (customBtn && html.getAttribute('data-palette') !== 'custom') {
-        customBtn.click();
-      }
-    });
+    seedPicker.addEventListener('input', function () { applySeed(seedPicker.value, true); });
   }
   if (customBtn) {
     customBtn.addEventListener('click', function () {
-      applySeed(seedPicker ? seedPicker.value : savedSeed, false);
+      if (seedPicker) applySeed(seedPicker.value, true);
     });
   }
-
-  /* ---------------------------------------------------------------------
-     7. Keep browser UI color in sync with theme mode
-     --------------------------------------------------------------------- */
-  var metaTheme = document.querySelector('meta[name="theme-color"]');
-  function syncThemeColor() {
-    if (!metaTheme) return;
-    var dark = html.getAttribute('data-theme') === 'dark';
-    var surface = getComputedStyle(html).getPropertyValue('--md-surface').trim();
-    if (surface) metaTheme.setAttribute('content', surface);
-  }
-  new MutationObserver(syncThemeColor).observe(html, {
-    attributes: true,
-    attributeFilter: ['data-theme', 'data-palette']
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-set-palette]')) setTimeout(syncThemeColor, 40);
+    if (e.target.closest && e.target.closest('[data-set-theme]')) setTimeout(syncThemeColor, 40);
   });
   syncThemeColor();
 })();
