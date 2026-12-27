@@ -320,36 +320,11 @@
 .oc-faq[open] .oc-faq-toggle { transform: rotate(45deg); }
 .oc-faq-body { padding: 0 4px 18px 52px; font-size: 0.88rem; line-height: 1.78; color: var(--md-on-surface-variant); }
 
-/* ---------- gate dialog (MD3E .md-scrim + .md-dialog) ---------- */
-#oc-gate-modal .md-dialog { max-width: 420px; text-align: center; padding: 28px; }
-.oc-gate-ico {
-  width: 64px; height: 64px; margin: 0 auto 18px;
-  border-radius: 22px; display: grid; place-items: center;
-  background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
-}
-#oc-gate-modal h3 { margin: 0 0 10px; font-family: var(--md-font-display); font-size: 1.35rem; font-weight: 800; }
-#oc-gate-modal p { margin: 0 0 22px; font-size: 0.9rem; line-height: 1.7; color: var(--md-on-surface-variant); }
-#oc-gate-modal .md-btn { width: 100%; }
-#oc-gate-modal .md-btn + .md-btn { margin-top: 10px; }
+/* ---------- download target highlight ---------- */
 .is-dl-target {
   outline: 3px solid var(--md-primary);
   outline-offset: 3px;
   transition: outline-color 240ms var(--md-spring-effects, ease);
-}
-.oc-gate-code {
-  margin: 0 0 18px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: var(--md-surface-container-low);
-  color: var(--md-on-surface);
-  font-family: var(--md-font-mono);
-  font-size: 0.78rem;
-  line-height: 1.65;
-  text-align: left;
-  user-select: all;
-  word-break: break-all;
-  max-height: 132px;
-  overflow-y: auto;
 }
 
 /* ---------- footer ---------- */

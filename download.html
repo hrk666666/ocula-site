@@ -174,7 +174,7 @@ document.write('<link rel="stylesheet" href="' + window.__ASSET('assets/css/page
   <div>
     <span class="oc-kicker-text">Downloads · 02</span>
     <h1>取走你的这一份</h1>
-    <p>手机端 APK 与六份手环 rpk 全部通过夸克网盘永久分发，无需提取码。点击对应条目即可使用夸克浏览器下载。</p>
+    <p>手机端 APK 与六份手环 rpk 全部通过夸克网盘永久分发，无需提取码。点击对应条目会优先唤起夸克网盘 / 夸克客户端，未安装则直接打开网盘网页。</p>
   </div>
 </header>
 
@@ -243,7 +243,7 @@ document.write('<link rel="stylesheet" href="' + window.__ASSET('assets/css/page
       <span class="md-split-btn"><span class="md-split-main">下载</span><span class="md-split-end"><svg class="md-icon" width="16" height="16"><use href="#i-download"/></svg></span></span>
     </a>
   </div>
-  <div class="oc-note-card">安装包不含作品内容；安装后在手机端「浏览」页获取内容包并分片传输到手环。下载时需要使用夸克浏览器打开夸克网盘链接。</div>
+  <div class="oc-note-card">安装包不含作品内容；安装后在手机端「浏览」页获取内容包并分片传输到手环。点击下载会优先唤起夸克网盘 / 夸克客户端，未安装则直接打开网盘网页。</div>
 </section>
 
 <div class="oc-footer">
@@ -294,16 +294,6 @@ document.write('<link rel="stylesheet" href="' + window.__ASSET('assets/css/page
   <svg class="md-icon" width="20" height="20"><use href="#i-arrow-up"/></svg>
 </button>
 <div id="md-lightbox" class="md-scrim" aria-hidden="true"><img id="md-lightbox-img" class="md-lightbox-img" alt=""></div>
-<div id="oc-gate-modal" class="md-scrim" role="dialog" aria-modal="true" aria-label="需要使用夸克浏览器下载">
-  <div class="md-dialog">
-    <div class="oc-gate-ico"><svg class="md-icon" width="30" height="30"><use href="#i-download"/></svg></div>
-    <h3>需要使用夸克浏览器下载</h3>
-    <p id="oc-gate-desc">复制下方定位地址，用夸克浏览器打开后会自动定位并打开对应安装包。</p>
-    <div id="oc-gate-code" class="oc-gate-code" aria-live="polite"></div>
-    <button type="button" class="md-btn md-btn--filled" id="oc-gate-copy">复制下载定位</button>
-    <button type="button" class="md-btn md-btn--tonal" id="oc-gate-close">知道了</button>
-  </div>
-</div>
 <div id="md-snackbar" class="md-snackbar" role="status" aria-live="polite"></div>
 <script>
 (function () {

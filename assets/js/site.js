@@ -2,85 +2,90 @@
   'use strict';
 
   /* ---------------------------------------------------------------------
-     0. Quark download gate — 仅点击下载时提示
-     复制内容为「当前按钮的定位地址」：官网 download.html#dl-<id>，
-     不含任何网盘链接；用夸克打开该地址后，页面自动触发对应按钮直达网盘。
+     0. Quark share launcher — 与手机端 quark_launcher.dart 同构
+     在夸克系内直接打开网盘链接；非夸克优先唤起夸克网盘 / 夸克客户端，
+     都拉不起则回退直接打开 pan.quark.cn 分享链接。
+     唤起串来自 pan.quark.cn 分享页 H5 的 JSSDK generateUCLink：
+       <scheme>://www.uc.cn/<appkey>?src_ch=ocula&action=open_url&url=<encoded>
+       - qkcloudlink / d28241335bda4522a538cc12052f89dd -> com.quark.clouddrive
+       - qklink      / b20b84fd735a8dd3f7541129bacc4e9a -> com.quark.browser
      --------------------------------------------------------------------- */
   var ua = navigator.userAgent || '';
-  var isQuark = /quark|qbrowse/i.test(ua);
-  var gateModal = document.getElementById('oc-gate-modal');
-  var gateCode = document.getElementById('oc-gate-code');
-  var gateDesc = document.getElementById('oc-gate-desc');
-  var activeCode = '';
+  var isQuark = /quark|qbrowse|clouddrive/i.test(ua);
+  var isAndroid = /android/i.test(ua);
+  var kCloudDriveAppKey = 'd28241335bda4522a538cc12052f89dd';
+  var kQuarkAppKey = 'b20b84fd735a8dd3f7541129bacc4e9a';
 
-  // 定位地址只指向当前按钮，不含目标网盘链接
-  function locatorOf(target) {
-    var id = target.getAttribute('data-dl-id') || '';
-    var path = location.pathname.replace(/[^/]*$/, '') + 'download.html';
-    var sc = (location.search || '').match(/sharecode=([^&]+)/);
-    var qs = sc ? '?sharecode=' + encodeURIComponent(sc[1]) : '';
-    return location.origin + path + qs + '#dl-' + id;
-  }
-  function openGate(target) {
-    var name = target.getAttribute('data-dl-name') || '';
-    activeCode = locatorOf(target);
-    if (gateCode) gateCode.textContent = activeCode;
-    if (gateDesc) gateDesc.textContent = '复制下方定位地址，用夸克浏览器打开后会自动定位并打开「' + (name || '对应安装包') + '」。';
-    if (gateModal) gateModal.classList.add('is-open');
-  }
-  function closeGate() {
-    if (gateModal) gateModal.classList.remove('is-open');
-  }
-  var gateClose = document.getElementById('oc-gate-close');
-  var gateCopy = document.getElementById('oc-gate-copy');
-  if (gateClose) gateClose.addEventListener('click', closeGate);
-  if (gateModal) gateModal.addEventListener('click', function (e) {
-    if (e.target === gateModal) closeGate();
-  });
-  if (gateCopy) gateCopy.addEventListener('click', function () {
-    if (!activeCode) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(activeCode).then(function () { showToast('定位地址已复制，用夸克打开即可自动打开对应安装包'); }, function () { fallbackCopy(activeCode); });
-    } else {
-      fallbackCopy(activeCode);
+  function buildQuarkDeepLink(shareUrl, target) {
+    var appKey = target === 'clouddrive' ? kCloudDriveAppKey : kQuarkAppKey;
+    var scheme = target === 'clouddrive' ? 'qkcloudlink' : 'qklink';
+    var pkg = target === 'clouddrive' ? 'com.quark.clouddrive' : 'com.quark.browser';
+    var encoded = encodeURIComponent(shareUrl);
+    var link = scheme + '://www.uc.cn/' + appKey + '?src_ch=ocula&action=open_url&url=' + encoded;
+    if (isAndroid) {
+      // Chrome 将自定义 scheme 包装成 intent:// 并指定目标包名，命中率更高
+      return 'intent://' + link.slice(scheme.length + 3) +
+        '#Intent;scheme=' + scheme + ';package=' + pkg + ';end';
     }
-  });
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); showToast('定位地址已复制，用夸克打开即可自动打开对应安装包'); }
-    catch (e) { showToast('请长按上方地址手动复制'); }
-    document.body.removeChild(ta);
+    return link;
   }
 
-  function showToast(msg) {
-    var el = document.getElementById('md-snackbar');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('is-visible');
-    clearTimeout(el._t);
-    el._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2600);
+  // 尝试唤起一个 scheme；若短时间内页面未隐藏（未成功跳转出去），判定失败
+  function tryDeepLink(uri, onFail) {
+    var left = false;
+    var onVis = function () { if (document.hidden) left = true; };
+    var onBlur = function () { left = true; };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('blur', onBlur);
+    if (isAndroid) {
+      window.location.href = uri;
+    } else {
+      var frame = document.createElement('iframe');
+      frame.style.display = 'none';
+      frame.src = uri;
+      document.body.appendChild(frame);
+      setTimeout(function () { if (frame.parentNode) frame.parentNode.removeChild(frame); }, 1200);
+    }
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('blur', onBlur);
+      if (!left && !document.hidden) onFail();
+    }, 1100);
   }
 
-  function performDownload(target) {
-    var href = target.getAttribute('data-quark-href');
-    if (!href) return;
+  // 兜底：直接打开 pan.quark.cn 分享链接
+  function openShareUrl(shareUrl, replace) {
+    if (!shareUrl) return;
+    if (replace) {
+      window.location.replace(shareUrl);
+    } else {
+      window.open(shareUrl, '_blank', 'noopener');
+    }
+  }
+
+  function launchQuarkShare(shareUrl, replace) {
+    if (!shareUrl) return;
     if (isQuark) {
-      window.open(href, '_blank', 'noopener');
-    } else {
-      openGate(target);
+      // 已在夸克系内，直接打开网盘链接，不再套娃唤起 scheme
+      openShareUrl(shareUrl, replace);
+      return;
     }
+    tryDeepLink(buildQuarkDeepLink(shareUrl, 'clouddrive'), function () {
+      tryDeepLink(buildQuarkDeepLink(shareUrl, 'quark'), function () {
+        openShareUrl(shareUrl, replace);
+      });
+    });
+  }
+
+  function performDownload(target, replace) {
+    launchQuarkShare(target.getAttribute('data-quark-href'), !!replace);
   }
 
   document.addEventListener('click', function (e) {
     var target = e.target.closest && e.target.closest('[data-quark-href]');
     if (!target) return;
     e.preventDefault();
-    performDownload(target);
+    performDownload(target, false);
   });
 
   // 带 #dl-<id> 的定位地址：加载后立即自动触发对应按钮，直达网盘
@@ -91,13 +96,7 @@
     if (!target) return;
     try { target.scrollIntoView({ block: 'center' }); } catch (e) {}
     target.classList.add('is-dl-target');
-    if (isQuark) {
-      // 夸克中直接替换当前页到网盘，少一次标签页创建，加载最快
-      var href = target.getAttribute('data-quark-href');
-      if (href) window.location.replace(href);
-    } else {
-      openGate(target);
-    }
+    performDownload(target, true);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', autoOpenFromHash);
@@ -321,9 +320,6 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('[data-set-palette]')) setTimeout(syncThemeColor, 40);
     if (e.target.closest && e.target.closest('[data-set-theme]')) setTimeout(syncThemeColor, 40);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeGate();
   });
   syncThemeColor();
 })();
